@@ -632,13 +632,6 @@ mark.hot{background:#ffe1de;color:#c81e1e;border-radius:6px;padding:0 3px;font-w
 .clipstep>h4 .cnt2{font-size:12.5px;color:#6b6257;font-weight:600}
 .clipzhtoggle{margin-left:auto;border:1px solid rgba(120,90,40,.3);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
 .readpass{background:rgba(255,255,255,.65);border-radius:16px;padding:6px 14px}
-.linebreak{flex-basis:100%;background:rgba(255,255,255,.55);border-radius:12px;padding:7px 10px;margin:2px 0 4px 36px}
-@media(max-width:560px){.linebreak{margin-left:0}}
-.lbrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:3px 0}
-.lbtag{font-size:12px;font-weight:700;color:#c0392b;flex:none}
-.wchip{border:1px solid #ffd3ce;background:#fff;border-radius:999px;padding:3px 9px;font-size:13px;cursor:pointer;color:#333}
-.wchip span{color:var(--muted)}
-.lbgram{font-size:13px;color:#555;line-height:1.55}
 .wordgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:430px){.wordgrid{grid-template-columns:1fr}}
 .wordcard{text-align:left;background:#fff5f4;border:1px solid #ffd3ce;border-radius:14px;padding:9px 12px;cursor:pointer;min-width:0}
@@ -1798,53 +1791,21 @@ function grammarLineNo(form,lines){
 }
 var CLIP_WORDS={"뽀로로":[["같이","一起","얘들아, 같이 놀자!"],["놀다","玩","얘들아, 같이 놀자!"],["공원","公园","공원에서 놀자. 조심해서 뛰어."],["조심하다","小心","공원에서 놀자. 조심해서 뛰어."],["싸우다","吵架","얘들아, 싸우지 마!"]],"인사와 소개":[["처음","第一次、初次","안녕하세요, 처음 뵙겠습니다."],["이름","名字","이름이 뭐예요?"],["학생","学生","저는 학생이에요"],["공부하다","学习","한국어를 공부하고 있어요"],["내일","明天","내일 또 봐요"]],"집과 가족":[["집","家、房子","우리 집은 학교에서 가까워요"],["가깝다","近","우리 집은 학교에서 가까워요"],["가족","家人","가족이 몇 명이에요?"],["동생","弟弟/妹妹","동생이랑 같이 살아요"],["청소","打扫","집 청소를 해야 돼요"]],"학교":[["수업","课","오늘 수업이 몇 시에 시작해요?"],["시작하다","开始","오늘 수업이 몇 시에 시작해요?"],["숙제","作业","숙제를 다 했어요?"],["질문","问题","선생님, 질문이 있어요"],["걱정","担心","시험이 어려워서 걱정이에요"]],"음식과 식당":[["배고프다","饿","배고파요, 밥 먹으러 가요"],["메뉴","菜单","메뉴 좀 보여 주세요"],["맵다","辣","맵지 않게 해 주세요"],["물","水","물 좀 주세요"],["계산하다","结账","계산해 주세요"]],"날씨와 계절":[["날씨","天气","오늘 날씨가 정말 좋아요"],["비","雨","비가 와서 우산을 가져왔어요"],["우산","伞","비가 와서 우산을 가져왔어요"],["겨울","冬天","겨울에는 눈이 많이 와요"],["덥다","热","너무 더워서 에어컨을 켰어요"]],"시간과 요일":[["지금","现在","지금 몇 시예요?"],["요일","星期","오늘은 무슨 요일이에요?"],["주말","周末","주말에 뭐 할 거예요?"],["기다리다","等","한 시간만 기다려 주세요"],["매일","每天","매일 운동해요"]],"쇼핑과 돈":[["옷","衣服","이 옷 입어 봐도 돼요?"],["마음에 들다","喜欢、合心意","마음에 들어요. 좀 깎아 주세요."],["깎다","砍价、削","좀 깎아 주세요"],["카드","卡","카드로 계산할게요"],["비싸다","贵","너무 비싸서 못 사요"]],"교통과 길":[["지하철역","地铁站","지하철역이 어디에 있어요?"],["버스","公交车","버스를 타고 학교에 가요"],["내리다","下车","여기서 내려 주세요"],["택시","出租车","택시를 불러 주세요"],["갈아타다","换乘","다음 역에서 갈아타세요"]],"몸과 병원":[["머리","头","머리가 아파서 약을 먹었어요"],["병원","医院","병원에 가 봐야겠어요"],["약","药","머리가 아파서 약을 먹었어요"],["열","发烧、热","열이 나고 기침도 해요"],["기침","咳嗽","열이 나고 기침도 해요"]],"놀이와 친구":[["사진","照片","사진 찍어 줄게요"],["찍다","拍、照","사진 찍어 줄게요"],["자전거","自行车","공원에서 자전거를 타요"],["영화","电影","영화 보러 갈까요?"],["약속","约定","약속을 잊지 마세요"]],"하이킥":[["조용히","安静地","야 임마! 조용히 해!"],["그동안","这段时间","민호야, 잘 있어. 그동안 너무 고마웠어."],["행복하다","幸福","민호야, 행복해!"],["선택하다","选择","네가 네 갈 길을 선택해서 안 가는 거랑, 가고 싶은데 못 가는 거랑은 달라."],["다르다","不同","네가 네 갈 길을 선택해서 안 가는 거랑, 가고 싶은데 못 가는 거랑은 달라."]],"의사생활":[["환자","患者","환자한테 사과하고 와."],["사과하다","道歉","환자한테 사과하고 와."],["수술","手术","그 전엔 이 수술 못 들어와."],["생명","生命","오늘도 소중한 생명 꼭 살립시다."],["퇴근","下班","퇴근 시간이잖아. 집에 갈 수 있으니까, 그래서 좋은 거야."]],"응답하라":[["아빠","爸爸","아빠도 아빠가 처음인데."],["처음","第一次","아빠도 아빠가 처음인데."],["어른","大人","어른은 그저 견디고 있을 뿐이다. 어른도 아프다."],["가족","家人","결국 가족이다."],["결국","归根结底、最终","결국 가족이다."]],"미생":[["길","路","나아가지 못하는 길은 길이 아니다."],["걷다","走","길이란 걷는 것이 아니라 걸으면서 나아가기 위한 것이다."],["버티다","坚持、撑住","버티는 게 이기는 것이다."],["기회","机会","기회에도 자격이 있는 거다."],["선택","选择","선택의 순간들을 모아 두면 그게 삶이고 인생이 되는 거예요."]],"비밀의 숲":[["침묵","沉默","더 이상 침묵해선 안 된다."],["진실","真相","진실을 밝혀야 합니다."],["기회","机会","넌 아직 기회가 있어, 동재야. 너는 이 길로 오지 마."],["법","法律","법 집행관에게 가장 강력한 무기는 헌법이다."],["싸우다","战斗、斗争","우리 검찰, 더 이상 부정한 권력에 휘둘리지 않고 다시 한번 싸우겠습니다."]],"직장과 회의":[["회의","会议","팀장님, 회의 자료 다 준비됐어요."],["자료","资料","팀장님, 회의 자료 다 준비됐어요."],["준비되다","准备好","팀장님, 회의 자료 다 준비됐어요."],["확인하다","确认","팀장님, 이거 확인 좀 부탁드립니다"],["야근","加班","야근이 많아서 너무 피곤해요"]],"연애와 감정":[["연락","联系","왜 연락이 없어서 걱정했잖아"],["걱정하다","担心","왜 연락이 없어서 걱정했잖아"],["관심","关心、兴趣","그 사람한테 관심 없어"],["솔직히","说实话、坦率地","솔직히 말해 줘"],["편하다","舒服、方便","너랑 있으면 편해"]],"가족과 집안":[["밥","饭","엄마, 밥 다 됐어?"],["손","手","응, 손 씻고 와."],["씻다","洗","응, 손 씻고 와."],["요리","料理、做饭","오늘은 외식하자, 요리하기 귀찮아"],["방","房间","방 좀 치워라, 너무 지저분해"]],"친구와 술자리":[["오랜만","好久不见","오랜만에 한잔하자"],["취하다","喝醉","취했어? 집에 어떻게 가려고?"],["걱정","担心","택시 타고 갈게. 걱정 마."],["분위기","气氛","분위기 왜 이렇게 조용해?"],["건배","干杯","건배! 위하여!"]],"병원과 건강":[["목","嗓子、脖子","어제부터 목이 너무 아파요"],["병원","医院","병원에 가 봐야겠어요"],["결과","结果","검사 결과는 내일 나와요"],["스트레스","压力","스트레스가 많아서 잠을 못 자요"],["건강","健康","건강이 제일 중요해요"]],"돈과 쇼핑":[["월급","工资","월급날이 언제예요?"],["카드값","信用卡账单","이번 달 카드값이 너무 많이 나왔어요"],["적금","定期存款","적금을 들고 있어요"],["환불","退款","환불해 주세요, 사이즈가 안 맞아요"],["현금","现金","현금이 없어서 카드로 할게요"]],"전화와 메시지":[["통화","通话","여보세요, 지금 통화 가능하세요?"],["문자","短信","문자 보냈는데 답장이 없어요"],["답장","回复","문자 보냈는데 답장이 없어요"],["번호","号码","번호 잘못 거셨어요"],["연락하다","联系","회의 중이라서 나중에 연락할게요"]],"여행과 교통":[["숙소","住宿","숙소는 미리 예약했어요"],["예약하다","预订","숙소는 미리 예약했어요"],["짐","行李","짐이 많아서 택시 타자"],["맛집","好吃的店","이 근처에 맛집 있어요?"],["여권","护照","여권을 잃어버려서 큰일 났어요"]],"사과와 갈등":[["심하다","过分、严重","내가 너무 심하게 말했어, 미안해"],["잘못","错误、过错","그건 내 잘못이 아니야"],["오해","误会","오해예요, 그런 뜻이 아니었어요"],["서로","互相","서로 양보하자"],["양보하다","让步","서로 양보하자"]],"위로와 응원":[["괜찮다","没关系","괜찮아, 다 잘될 거야"],["힘들다","辛苦、累","힘들면 말해, 내가 들어줄게"],["믿다","相信","넌 할 수 있어, 믿어"],["실패","失败","실패해도 괜찮아, 다시 하면 돼"],["버티다","坚持、撑住","조금만 더 버티자, 거의 다 왔어"]]};
 var clipZhOff=false;
-function lineBreakHTML(l,clip,hot){
-  if(clipZhOff)return "";
-  var seen={},chips=[];
-  lineTokens(l.ko).forEach(function(tok){
-    var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
-    if(!clean||seen[clean])return;
-    var meaning=tokenMeaning(tok);
-    if(!meaning)return;
-    seen[clean]=1;
-    chips.push('<button class="wchip" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'"><b>'+esc(clean)+'</b> <span>'+esc(meaning)+'</span></button>');
-  });
-  var notes=grammarNotes(l.ko);
-  (clip.grammar||[]).forEach(function(g){
-    var core=String(g[0]).replace(/^-/,"").split("/")[0].trim();
-    if(core.length>=2&&l.ko.indexOf(core)>=0){
-      var txt=g[0]+" — "+g[1];
-      if(notes.indexOf(txt)<0)notes.push(txt);
-    }
-  });
-  (hot||[]).forEach(function(h){
-    if(l.ko.indexOf(h[0])>=0){
-      var txt="红字表达 "+h[0]+" = "+h[1]+"（"+h[2]+"）";
-      if(notes.indexOf(txt)<0)notes.push(txt);
-    }
-  });
-  notes=notes.slice(0,3);
-  if(!chips.length&&!notes.length)return "";
-  var html='<div class="linebreak">';
-  if(chips.length)html+='<div class="lbrow"><span class="lbtag">单词</span>'+chips.slice(0,8).join("")+'</div>';
-  if(notes.length)html+='<div class="lbrow"><span class="lbtag">语法</span><span class="lbgram">'+notes.map(esc).join("<br>")+'</span></div>';
-  return html+'</div>';
-}
 function clipHTML(tab,group){
   var clip=clipFor(tab,group);
   if(!clip)return "";
   var lines=clipFullLines(tab,group,clip),hot=CLIP_HOT[clip.key]||[];
   var words=(typeof CLIP_WORDS!=="undefined"&&CLIP_WORDS[clip.key])||[];
   var html='<section class="clipsec"><h3>🎬 '+esc(clip.title)+'</h3>'
-  +'<div class="clipsteps"><span><b>1</b> 阅读理解 · 所有话逐句拆解</span><span><b>2</b> 重点记忆 · 单词语法</span><span><b>3</b> 逐句跟练</span></div>'
-  +'<div class="clipstep"><h4><span class="n">1</span>阅读理解<span class="cnt2">片段所有话都在这里，每句下面拆单词和语法，先整段读懂 · 共 '+lines.length+' 句 · 点韩语听读音 · 红字最常用</span>'
+  +'<div class="clipsteps"><span><b>1</b> 阅读理解 · 整段台词和翻译</span><span><b>2</b> 重点记忆 · 单词语法</span><span><b>3</b> 逐句跟练</span></div>'
+  +'<div class="clipstep"><h4><span class="n">1</span>阅读理解'
   +'<button class="clipzhtoggle" data-clip-zh="1">'+(clipZhOff?"显示翻译":"隐藏翻译自测")+'</button></h4><div class="readpass">';
   lines.forEach(function(l,i){
     html+='<div class="clipline"><span class="lineno">'+(i+1)+'</span>'
     +'<span class="spk">'+esc(l.spk)+'</span>'
     +'<div class="climain"><button class="clipko" data-std-say="'+esc(l.ko)+'" aria-label="听第 '+(i+1)+' 句">'+markHotHTML(l.ko,hot)+' 🔊</button>'
     +(clipZhOff?"":'<span class="clipzh">'+esc(l.zh)+'</span>')+'</div>'
-    +lineBreakHTML(l,clip,hot)+'</div>';
+    +'</div>';
   });
   html+='</div></div>'
   +'<div class="clipstep"><h4><span class="n">2</span>重点记忆<span class="cnt2">从这段里挑出的常用单词、表达和语法，先背这些</span></h4>'
@@ -1952,7 +1913,7 @@ function songsHTML(){
   +'<div class="deckprog"><i style="width:'+Math.round((idx+1)/flat.length*100)+'%"></i></div>'
   +'<section class="bigcard glass icard" id="interestcard" style="min-height:0" aria-label="'+esc(cur.clip?cur.clip.title:cur.line)+'">'
   +'<div><span class="pill">'+esc(cur.artist?cur.artist+" · ":"")+esc(cur.group)+(cur.clip?' · '+esc(cur.clip.title):'')+'</span></div>'
-  +(cur.clip?'<div class="hint" style="margin-top:12px">🎬 先看下面视频片段，再按 1 阅读理解（所有话逐句拆单词语法）→ 2 重点记忆（常用单词·红字表达·语法）→ 3 逐句跟练 学这一段。左滑下一段 · 右滑上一段</div>'
+  +(cur.clip?'<div class="hint" style="margin-top:12px">🎬 先看下面视频片段，再按 1 阅读理解（整段台词逐句翻译）→ 2 重点记忆（常用单词·红字表达·语法）→ 3 逐句跟练 学这一段。左滑下一段 · 右滑上一段</div>'
     :'<div class="lyrictokens" style="font-size:'+fs+'px;margin-top:16px">'+koTokens(cur.line,cur.surface)+'</div>'
     +'<div class="psub">'+esc(cur.zh)+'</div>'
     +'<p class="pron">标准读音：<b>'+esc(pronounce(cur.line))+'</b></p>'
