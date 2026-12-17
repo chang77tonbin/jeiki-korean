@@ -582,6 +582,21 @@ button,input,textarea,select{font-family:inherit;letter-spacing:.02em}
 .scorebig{font-size:44px;font-weight:800;color:#2e7d32;line-height:1}
 .scorebig span{font-size:16px;margin-left:2px}
 .scoreresult p{margin:3px 0}
+body[data-view="songs"]{--bg:#ffe3d9;--card:#fffaf6;--soft:#ffefe6;--accent:#e86a4e;--accent2:#ffab91;--muted:#9a6a58;--line:#f2c9b8}
+.imodules{display:grid;gap:12px;margin-top:14px}
+@media(min-width:640px){.imodules{grid-template-columns:repeat(3,1fr)}}
+.imodule{text-align:left;border-radius:26px;padding:22px 20px;background:linear-gradient(150deg,rgba(255,255,255,.9),var(--soft));border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 32px rgba(150,90,40,.16);display:flex;flex-direction:column;gap:6px;min-height:150px}
+.imodule .ik{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.imodule .it{font-size:24px;font-weight:700;line-height:1.25}
+.imodule .id{font-size:13.5px;color:var(--muted);line-height:1.6;flex:1}
+.imodule .im{font-size:12.5px;font-weight:600;color:var(--accent)}
+.iback{border-radius:99px;padding:9px 15px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.85);white-space:nowrap;flex:none}
+.ivideo{margin-top:14px}
+.ivideo .vlabel{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 7px}
+.ivideo iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000;display:block}
+.icard .lyrictokens{text-align:center}
+.icard .pron{text-align:center}
+
 
 .tabs .row{gap:2px}
 .tabs button{min-width:0;font-size:12px;padding:6px 0}
@@ -666,6 +681,8 @@ function b91dec(s){
 var IMG={};
 (function(){for(var k in IMG91){var e=IMG91[k];IMG[k]=URL.createObjectURL(new Blob([b91dec(e[1]).subarray(0,e[0])],{type:"image/webp"}));}})();
 var AUDSTART=null,urlCache={};
+/* aud1-4.js 分片定义 AUD91_1..4，这里拼回完整录音串（之前没拼，老录音全走TTS兜底） */
+var AUD91=[typeof AUD91_1!=="undefined"?AUD91_1:"",typeof AUD91_2!=="undefined"?AUD91_2:"",typeof AUD91_3!=="undefined"?AUD91_3:"",typeof AUD91_4!=="undefined"?AUD91_4:""].join("");
 function initAudio(){
   if(AUDSTART)return;
   var lens=b91dec(AUDLEN91);
@@ -800,7 +817,7 @@ function renderTabs(){
 }
 document.getElementById("tabs").addEventListener("click",function(e){
   var b=e.target.closest("[data-tab]");if(!b)return;
-  view=b.getAttribute("data-tab");session=null;match=null;drill=null;query="";sourceFilter="all";render();window.scrollTo(0,0);
+  view=b.getAttribute("data-tab");session=null;match=null;drill=null;interestOpen=false;query="";sourceFilter="all";render();window.scrollTo(0,0);
 });
 
 var GUARDIANS={
@@ -1430,66 +1447,156 @@ function startReading(song,lineObj,btn){
     if(btn){btn.disabled=false;btn.textContent="🎙 跟读打分";}
   }
 }
+/* ---------- 兴趣练习：三模块入口 → 点进去像单词卡一样逐句学，视频直接嵌在卡里 ---------- */
+var interestOpen=false;
+var interestIdx={songs:0,anime:0,drama:0};
+["songs","anime","drama"].forEach(function(k){
+  var v=store.pos&&store.pos["interest-"+k];
+  if(typeof v==="number"&&v>=0)interestIdx[k]=v;
+});
+var JADOO_EPS=["Mom vs Dad","I like Jadoo","My Name is Jadoo","Jin Dallae的秘密","我是小偷","去奶奶家","姐妹战争","母女之战","补课","我的朋友","唱歌比赛","小鸡","跳舞","撒谎","谁是你的初恋","虫子闹剧","情人节巧克力","渣男小胖","学韩语片段·我马上出去","请尊重我的隐私"];
+function interestVideo(tab,group,gi,lineObj,artist){
+  if(tab==="songs"){
+    if(lineObj.bvid)return {bvid:lineObj.bvid,page:1,start:lineObj.start||0,label:(artist?artist+" · ":"")+group+" 原唱这一句"};
+    if(artist==="ENHYPEN")return {bvid:"BV1SN4y1c7NT",page:1,start:0,label:"ENHYPEN MV合集"};
+    return null;
+  }
+  if(tab==="anime"){
+    if(group.indexOf("뽀로로")>=0)return {bvid:"BV1yenA6uE6V",page:1,start:0,label:"뽀로로 啵乐乐主题歌《뽀롱 뽀롱 뽀로로》"};
+    var page=3;
+    if(/인사|소개/.test(group))page=3;
+    else if(/집|가족/.test(group))page=6;
+    else if(/학교/.test(group))page=9;
+    else if(/음식|식당/.test(group))page=2;
+    else if(/날씨|계절/.test(group))page=11;
+    else if(/시간|요일/.test(group))page=18;
+    else if(/쇼핑|돈/.test(group))page=17;
+    else if(/교통|길/.test(group))page=19;
+    else if(/몸|병원/.test(group))page=12;
+    else if(/놀이|친구/.test(group))page=10;
+    return {bvid:"BV15m4y1o7QX",page:page,start:0,label:"Hello Jadoo 第"+page+"集 · "+JADOO_EPS[page-1]+"（韩英中字幕）"};
+  }
+  if(group.indexOf("하이킥")>=0)return {bvid:"BV1Pi4y177zk",page:1,start:0,label:"搞笑一家人 · 南瓜红薯名场面（韩语中字）"};
+  if(group.indexOf("의사생활")>=0)return {bvid:"BV13K411V7v7",page:1,start:0,label:"机智医生生活 · 儿童节名场面"};
+  if(group.indexOf("응답하라")>=0)return {bvid:"BV1x741127ky",page:1,start:0,label:"请回答1988 · 名场面合集"};
+  if(group.indexOf("미생")>=0)return {bvid:"BV1d5411W7HB",page:1,start:0,label:"未生 · 金句混剪"};
+  if(group.indexOf("비밀의 숲")>=0)return {bvid:"BV1Tx411W7Vf",page:1,start:0,label:"秘密森林 · E14 高能片段"};
+  return {bvid:"BV16hzjBCEsJ",page:(gi%20)+1,start:0,label:"韩语情景教学 · 生活场景实景对话 第"+((gi%20)+1)+"集"};
+}
+function interestFlat(tab){
+  var groups=tab==="anime"?INTEREST_ANIME:tab==="drama"?INTEREST_DRAMA:SONGS,out=[];
+  groups.forEach(function(g,gi){
+    g.lines.forEach(function(l){
+      out.push({group:g.title,artist:g.artist||"",line:l.line,zh:l.zh,surface:l.surface||"",
+        video:interestVideo(tab,g.title,gi,l,g.artist||"")});
+    });
+  });
+  return out;
+}
+function interestMeta(tab){
+  if(tab==="anime")return {name:"动画片",ko:"만화",desc:"뽀로로、Hello Jadoo 陪你磨耳朵，句子短、说得慢，跟着动画一句一句学。"};
+  if(tab==="drama")return {name:"韩剧",ko:"드라마",desc:"搞笑一家人、请回答1988、机智医生生活……名场面台词逐字拆开学。"};
+  return {name:"ENHYPEN · TXT 歌",ko:"노래",desc:"跟着原唱逐字逐句学歌词，点每个词听读音，跟读打分。"};
+}
 function songsHTML(){
-  var list=interestSongs();
-  var song=songByTitle(songSel);
-  if(list.indexOf(song)<0)song=list[0];
-  if(lineSel>=song.lines.length)lineSel=0;
-  var animeN=INTEREST_ANIME.reduce(function(n,s){return n+s.lines.length;},0);
-  var dramaN=INTEREST_DRAMA.reduce(function(n,s){return n+s.lines.length;},0);
-  var songN=SONGS.reduce(function(n,s){return n+s.lines.length;},0);
-  var tabs=[["songs","ENHYPEN · TXT歌 · "+songN+"句"],["anime","动画片 · "+animeN+"句"],["drama","韩剧 · "+dramaN+"句"]];
-  var html=guardianHTML("songs")
-  +'<h2>兴趣练习</h2><p class="note">歌、动画片、韩剧逐字逐句学：点每个词听读音，看标准读音和语法，听标准发音整句和慢速逐字，再跟读打分。</p>'
-  +'<div class="songchips">'
-  +tabs.map(function(tb){return '<button data-interest-tab="'+tb[0]+'" class="'+(interestTab===tb[0]?"on":"")+'">'+tb[1]+'</button>';}).join("")
-  +'</div><div class="songchips">'
-  +list.map(function(s){
-      var k=s.key||s.title;
-      return '<button data-song="'+esc(k)+'" class="'+(k===(song.key||song.title)?"on":"")+'">'+esc(s.artist?s.artist+" · ":"")+esc(s.title)+' · '+s.lines.length+'句</button>';
+  var tabs=["songs","anime","drama"];
+  if(!interestOpen){
+    var html=guardianHTML("songs")
+    +'<h2>兴趣练习</h2><p class="note">选一个模块进去，像背单词一样一张卡一张卡学：视频就在卡里播，点每个词听读音，听慢速逐字，再跟读打分。</p>'
+    +'<div class="imodules">';
+    tabs.forEach(function(tab){
+      var m=interestMeta(tab),flat=interestFlat(tab),at=Math.min(interestIdx[tab],Math.max(0,flat.length-1));
+      html+='<button class="imodule" data-interest-tab="'+tab+'">'
+      +'<span class="ik">'+m.ko+'</span><span class="it">'+m.name+'</span>'
+      +'<span class="id">'+m.desc+'</span>'
+      +'<span class="im">'+flat.length+' 句'+(at>0?' · 学到第 '+(at+1)+' 句':'')+' ›</span></button>';
+    });
+    return html+'</div>';
+  }
+  var tab=interestTab,m=interestMeta(tab),flat=interestFlat(tab);
+  if(!flat.length)return guardianHTML("songs")+'<div class="empty">这一模块还没有句子。</div>';
+  var idx=Math.max(0,Math.min(interestIdx[tab],flat.length-1));
+  interestIdx[tab]=idx;
+  var cur=flat[idx],best=store.scores&&store.scores[cur.group+"|"+cur.line];
+  var fs=cur.line.length<=10?40:cur.line.length<=16?33:cur.line.length<=24?27:22;
+  var html='<div class="deckwrap"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>'
+  +'<div class="decktop"><button class="iback" data-interest-back="1">‹ 三个模块</button>'
+  +'<h2>'+m.name+'</h2><span class="cnt">'+(idx+1)+'/'+flat.length+(best?' · 最高 '+best+'分':'')+'</span></div>'
+  +'<div class="deckprog"><i style="width:'+Math.round((idx+1)/flat.length*100)+'%"></i></div>'
+  +'<section class="bigcard glass icard" id="interestcard" style="min-height:0" aria-label="'+esc(cur.line)+'">'
+  +'<div><span class="pill">'+esc(cur.artist?cur.artist+" · ":"")+esc(cur.group)+'</span></div>'
+  +'<div class="lyrictokens" style="font-size:'+fs+'px;margin-top:16px">'+koTokens(cur.line,cur.surface)+'</div>'
+  +'<div class="psub">'+esc(cur.zh)+'</div>'
+  +'<p class="pron">标准读音：<b>'+esc(pronounce(cur.line))+'</b></p>'
+  +'<div class="hint">点韩语词听读音 · 左滑下一句 · 右滑上一句</div>'
+  +'</section>';
+  if(cur.video){
+    html+='<section class="ivideo"><p class="vlabel">▶ 视频 · '+esc(cur.video.label)+'（B站，卡里直接播）</p>'
+    +'<iframe loading="lazy" src="https://player.bilibili.com/player.html?bvid='+cur.video.bvid+'&page='+(cur.video.page||1)+'&high_quality=1&autoplay=0&danmaku=0&t='+(cur.video.start||0)+'" allowfullscreen scrolling="no" frameborder="0" title="'+esc(cur.video.label)+'"></iframe></section>';
+  }
+  html+='<section class="deckdetail glass"><div class="wordbreak" style="border:0;margin:0">'
+  +lineTokens(cur.line).map(function(tok){
+      var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
+      var meaning=tokenMeaning(tok);
+      return '<div class="wbrow"><button class="tok" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'">'+esc(tok)+'</button>'
+      +'<span class="wbpron">'+esc(pronounce(tok))+'</span>'
+      +'<span class="wbmean">'+esc(meaning||"点词听读音，整句意思看上面")+'</span></div>';
     }).join("")
   +'</div>';
-  song.lines.forEach(function(l,i){
-    var open=i===lineSel;
-    var best=store.scores&&store.scores[song.title+"|"+l.line];
-    html+='<section class="lyric'+(open?" open":"")+'">'
-    +'<button class="lyrichead" data-line="'+i+'"><span class="lmain"><span class="lko">'+esc(l.line)+'</span>'
-    +'<span class="lzh">'+esc(l.zh)+'</span></span>'
-    +(best?'<span class="lscore">最高 '+best+'分</span>':"")
-    +'<span class="chev">▾</span></button>';
-    if(open){
-      html+='<div class="lyricbody">'
-      +'<div class="lyrictokens">'+koTokens(l.line,l.surface)+'</div>'
-      +'<p class="pron">标准读音：<b>'+esc(pronounce(l.line))+'</b></p>'
-      +'<div class="wordbreak">'
-      +lineTokens(l.line).map(function(tok){
-          var clean=tok.replace(/[^가-힣a-zA-Z0-9'-]/g,"");
-          var meaning=tokenMeaning(tok);
-          return '<div class="wbrow"><button class="tok" data-speak="'+esc(clean)+'" aria-label="听 '+esc(clean)+'">'+esc(tok)+'</button>'
-          +'<span class="wbpron">'+esc(pronounce(tok))+'</span>'
-          +'<span class="wbmean">'+esc(meaning||"点词听读音，整句意思看上面")+'</span></div>';
-        }).join("")
-      +'</div>';
-      var notes=grammarNotes(l.line);
-      if(notes.length)html+='<div class="gramnotes"><b>这一句的语法</b>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join("")+'</div>';
-      html+='<div class="lyricbtns">'
-      +'<button class="primary" data-std-say="'+esc(l.line)+'">🔊 标准发音整句</button>'
-      +'<button data-slow-say="'+esc(l.line)+'">🐢 慢速逐字</button>'
-      +(l.bvid?'<button data-video="'+l.bvid+'" data-page="1" data-start="'+l.start+'">▶ 听原唱这一句</button><div class="video-slot"></div>':"")
-      +'<button class="dark" data-read-score="'+i+'">🎙 跟读打分</button>'
-      +'</div><div id="scorebox">';
-      if(scoreResult&&scoreResult.song===song.title&&scoreResult.line===l.line){
-        var sc=scoreResult.score;
-        html+='<div class="scoreresult"><div class="scorebig">'+sc+'<span>分</span></div>'
-        +'<div><p>你读的：'+esc(scoreResult.heard)+'</p>'
-        +'<p class="note">'+(sc>=90?"读得非常准，几乎和标准发音一样了。":sc>=80?"读得很准，再顺一遍连音就完美了。":sc>=60?"大方向对了，点每个词听一遍，再跟读一次。":"先点「慢速逐字」听熟，一个词一个词跟，再读整句。")+'</p></div></div>';
-      }
-      html+='</div></div>';
-    }
-    html+='</section>';
-  });
+  var notes=grammarNotes(cur.line);
+  if(notes.length)html+='<div class="gramnotes"><b>这一句的语法</b>'+notes.map(function(n){return '<p>'+esc(n)+'</p>';}).join("")+'</div>';
+  html+='<div class="lyricbtns">'
+  +'<button class="primary" data-std-say="'+esc(cur.line)+'">🔊 标准发音整句</button>'
+  +'<button data-slow-say="'+esc(cur.line)+'">🐢 慢速逐字</button>'
+  +'<button class="dark" data-read-score="'+idx+'">🎙 跟读打分</button>'
+  +'</div><div id="scorebox">';
+  if(scoreResult&&scoreResult.song===cur.group&&scoreResult.line===cur.line){
+    var sc=scoreResult.score;
+    html+='<div class="scoreresult"><div class="scorebig">'+sc+'<span>分</span></div>'
+    +'<div><p>你读的：'+esc(scoreResult.heard)+'</p>'
+    +'<p class="note">'+(sc>=90?"读得非常准，几乎和标准发音一样了。":sc>=80?"读得很准，再顺一遍连音就完美了。":sc>=60?"大方向对了，点每个词听一遍，再跟读一次。":"先点「慢速逐字」听熟，一个词一个词跟，再读整句。")+'</p></div></div>';
+  }
+  html+='</div></section>'
+  +'<div class="thumbzone"><div class="decknav">'
+  +'<button class="prevb" data-interest-prev="1" '+(idx===0?"disabled":"")+'>‹ 上一句</button>'
+  +'<span class="mid">第 '+(idx+1)+' / '+flat.length+' 句</span>'
+  +'<button class="nextb" data-interest-next="1">'+(idx+1>=flat.length?"回到开头":"下一句 ›")+'</button>'
+  +'</div></div></div>';
   return html;
 }
+function interestGo(delta){
+  var flat=interestFlat(interestTab);
+  var idx=interestIdx[interestTab]+delta;
+  if(idx>=flat.length)idx=0;
+  if(idx<0)idx=0;
+  interestIdx[interestTab]=idx;scoreResult=null;
+  if(!store.pos)store.pos={};
+  store.pos["interest-"+interestTab]=idx;save();
+  render();window.scrollTo(0,0);
+}
+function bindInterestSwipe(){
+  var el=document.getElementById("interestcard");
+  if(!el)return;
+  var sx=0,sy=0,dx=0,active=false;
+  el.addEventListener("pointerdown",function(e){
+    if(e.target.closest("button"))return;
+    sx=e.clientX;sy=e.clientY;dx=0;active=true;
+  });
+  el.addEventListener("pointermove",function(e){
+    if(!active)return;
+    var mx=e.clientX-sx,my=e.clientY-sy;
+    if(Math.abs(mx)>Math.abs(my)){dx=mx;el.style.transition="none";el.style.transform="translateX("+dx+"px) rotate("+(dx/70)+"deg)";}
+  });
+  function up(){
+    if(!active)return;active=false;
+    el.style.transition="transform .25s ease";el.style.transform="";
+    if(dx<=-64)interestGo(1);else if(dx>=64)interestGo(-1);
+    dx=0;
+  }
+  el.addEventListener("pointerup",up);
+  el.addEventListener("pointercancel",up);
+}
+
 /* ---------- 消消乐 · 제이키大树 ---------- */
 var OUTFITS=[
  '<svg viewBox="0 0 100 100"><path d="M24 26a26 20 0 0 1 52 0z" fill="#e05252"/><rect x="16" y="24" width="68" height="8" rx="4" fill="#b83a3a"/></svg>',
@@ -2506,7 +2613,7 @@ function render(){
   if(din){din.oninput=function(){if(drill)drill.input=din.value;};
     din.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();if(drill)drill.input=din.value;drillSubmit(false);}};
     try{din.focus({preventScroll:true});}catch(e){}}
-  bindDeckSwipe();bindTilt();
+  bindDeckSwipe();bindInterestSwipe();bindTilt();
   if(view==="match"&&!match){bindTree();requestAnimationFrame(function(){locateLevel(Math.max(1,Math.min(LEVELS,store.game.unlocked||1)),false);});}
   var rb=document.getElementById("resetbtn");
   if(rb)rb.onclick=function(){if(rb.textContent.indexOf("确定")<0){rb.textContent="确定清空？再点一次";return;}store={cards:{},game:{unlocked:1,stars:{}},cached:store.cached,pos:{},checkin:{days:{}}};deck=null;save();render();};
@@ -2546,12 +2653,13 @@ document.getElementById("app").addEventListener("click",function(e){
   if(slow){speakSlow(slow.getAttribute("data-slow-say"),slow);return;}
   var stdSay=t.closest("[data-std-say]");
   if(stdSay){var sl=stdSay.getAttribute("data-std-say");if(SONGAUD[sl]!=null)playSongIdx(SONGAUD[sl],stdSay,1);else playNewAud(sl,stdSay,1);return;}
-  var itBtn=t.closest("[data-interest-tab]");if(itBtn){interestTab=itBtn.getAttribute("data-interest-tab");var il=interestSongs();songSel=il[0].key||il[0].title;lineSel=0;scoreResult=null;render();return;}var songBtn=t.closest("[data-song]");
-  if(songBtn){songSel=songBtn.getAttribute("data-song");lineSel=0;scoreResult=null;render();return;}
-  var lineBtn=t.closest("[data-line]");
-  if(lineBtn){lineSel=+lineBtn.getAttribute("data-line");render();return;}
+  var itBtn=t.closest("[data-interest-tab]");if(itBtn){interestTab=itBtn.getAttribute("data-interest-tab");interestOpen=true;scoreResult=null;render();window.scrollTo(0,0);return;}
+  if(t.closest("[data-interest-back]")){interestOpen=false;scoreResult=null;render();window.scrollTo(0,0);return;}
+  if(t.closest("[data-interest-next]")){interestGo(1);return;}
+  if(t.closest("[data-interest-prev]")){interestGo(-1);return;}
   var readBtn=t.closest("[data-read-score]");
-  if(readBtn){var sg=songByTitle(songSel);startReading(sg,sg.lines[+readBtn.getAttribute("data-read-score")],readBtn);return;}
+  if(readBtn){var icur=interestFlat(interestTab)[+readBtn.getAttribute("data-read-score")];
+    if(icur)startReading({title:icur.group},{line:icur.line},readBtn);return;}
   var speak=t.closest("[data-speak]");
   if(speak){var st=speak.getAttribute("data-speak");if(SONGTOK[st]!=null)playSongIdx(SONGTOK[st],speak,1);else playFile(TOKAUDIO[st]||null,st,speak);return;}
   var wr=t.closest("[data-write]");
@@ -2633,6 +2741,8 @@ document.getElementById("app").addEventListener("click",function(e){
   var qopt=t.closest("[data-quiz-opt]");
   if(qopt&&match&&match.kind==="quiz"&&match.picked===null){
     match.picked=Number(qopt.getAttribute("data-quiz-opt"));
+    var qoptText=match.questions[match.qi].opts[match.picked];
+    if(qoptText&&/[가-힣]/.test(qoptText))playFile(null,qoptText,null);
     var qok=match.picked===match.questions[match.qi].ans;
     if(!qok)match.mistakes++;
     drawMatch();celebrate(qok,"match",false,null,levelGuardian(match.level).img);return;
@@ -2645,8 +2755,13 @@ document.getElementById("app").addEventListener("click",function(e){
   var tile=t.closest("[data-tile]");
   if(tile&&match){
     var i=Number(tile.getAttribute("data-tile")),cur=match.tiles[i];
+    /* 点哪块都读：韩语块读自己，中文块读配对的韩语；audio=0的卡靠文本录音/TTS兜底，不能跳过 */
+    if(cur.audio||cur.audioText)playFile(cur.audio||null,cur.audioText||cur.text,null);
+    else if(/[가-힣]/.test(cur.text))playFile(null,cur.text,null);
+    else{var pairTile=null;
+      for(var pi=0;pi<match.tiles.length;pi++)if(match.tiles[pi].id===cur.id&&match.tiles[pi].side!==cur.side){pairTile=match.tiles[pi];break;}
+      if(pairTile)playFile(pairTile.audio||null,pairTile.audioText||pairTile.text,null);}
     if(cur.done)return;
-    if(cur.audio)playFile(cur.audio,cur.audioText,null);
     if(match.sel===null){match.sel=i;drawMatch();return;}
     if(match.sel===i){match.sel=null;drawMatch();return;}
     var prev=match.tiles[match.sel],prevIdx=match.sel;
