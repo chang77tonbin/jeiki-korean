@@ -806,6 +806,8 @@ body{padding-bottom:150px}
 .lyricbtns.compact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .lyricbtns.compact button,.lyricbtns.compact .origlink{padding:8px 14px;font-size:13.5px;border-radius:999px}
 .origlink{display:inline-flex;align-items:center;background:#33302a;color:#fff7d6;text-decoration:none;font-weight:600}
+.lyricbtns.compact button.origlink{background:#33302a;color:#fff7d6;border:0;font-weight:700;box-shadow:0 2px 0 rgba(51,48,42,.35)}
+.lyricbtns.compact button.dark{background:#c2185b;color:#fff;font-weight:700;border:0;box-shadow:0 2px 0 rgba(140,10,64,.4)}
 .boardpanel{padding-bottom:96px}
 #bgmbar{padding:5px 6px 5px 12px}
 #bgmbar button{padding:6px 12px;font-size:12.5px}
@@ -3655,9 +3657,9 @@ document.getElementById("app").addEventListener("click",function(e){
   var vid=t.closest("[data-video]");
   if(vid){
     var slot=vid.parentElement.querySelector(".video-slot");
-    if(slot&&!slot.innerHTML){
-      slot.innerHTML='<div class="video"><iframe src="https://player.bilibili.com/player.html?bvid='+vid.getAttribute("data-video")+'&page='+(vid.getAttribute("data-page")||1)+'&high_quality=1&autoplay=1&danmaku=0&t='+vid.getAttribute("data-start")+'" allowfullscreen scrolling="no" frameborder="0"></iframe></div>';
-      vid.textContent="视频已在下面播放（需要网络）";
+    if(slot){
+      slot.innerHTML='<div class="video"><iframe src="https://player.bilibili.com/player.html?bvid='+vid.getAttribute("data-video")+'&page='+(vid.getAttribute("data-page")||1)+'&high_quality=1&autoplay=1&danmaku=0&t='+vid.getAttribute("data-start")+'" allowfullscreen scrolling="no" frameborder="0" title="原唱视频"></iframe></div>';
+      vid.textContent=vid.classList.contains("origlink")?("↺ 原唱这一句 "+(vid.getAttribute("data-orig-t")||"")+" · 点我重播"):"视频已在下面播放（需要网络）";
     }
     return;
   }
@@ -3817,7 +3819,7 @@ function fullLineDetail(song,line,zh,t,bvid){
     +'<button class="primary" data-std-say="'+esc(line)+'">🔊 整句</button>'
     +'<button data-slow-say="'+esc(line)+'">🐢 慢速</button>'
     +'<button class="dark" data-full-score="'+esc(line)+'" data-full-song="'+esc(song)+'">🎙 跟读</button>'
-    +(bvid?'<a class="origlink" href="https://www.bilibili.com/video/'+bvid+'?t='+Math.max(0,(t||0)-2)+'" target="_blank" rel="noopener">▶ 原唱这一句 '+fmtT(t)+'</a>':"")
+    +(bvid?'<button class="origlink" data-video="'+bvid+'" data-start="'+Math.max(0,(t||0)-2)+'" data-orig-t="'+fmtT(t)+'" aria-label="在这一页播放原唱这一句">▶ 原唱这一句 '+fmtT(t)+'</button><div class="video-slot"></div>':"")
     +'</div><div id="scorebox"></div></div>';
 }
 function fullSongHTML15(cur,flat){
