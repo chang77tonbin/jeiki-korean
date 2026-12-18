@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- jeiki build 2026-12-18m: 补单词视频(例句片段池并入韩剧/动画原片短片段1314→1537句+词形变体匹配与另外两版同步+歌词片段兜底,单词卡有视频957→1229/3085,语法301→366/579,场景178→190/325,进度key jeiki-korean-v1不变); jeiki build 2026-12-18l: 推链接(把18j养乐多/延世大四十音逐音对齐+18k四十音不自动播+krdict[발음]标准发音标注一起推chang77tonbin/jeiki-korean main,线上jeiki-korean.pages.dev更新到此版,进度key jeiki-korean-v1不变); jeiki build 2026-12-18k: 四十音不自动播+四十音点下一张/答完都不自动播读音(只点听发音才播,视频仍autoplay=0点播放才播,自检加四十音不自动播项,进度key不变); jeiki build 2026-12-18j: 养乐多四十音逐音对齐(抽帧核对每集光标/幻灯片,修正ㅗㅣㅐㅔㅖㅙㅚㅞㅟ等跳转秒数,ㅇ改回发音03期28:00)+延世大逐音对音(40音各自集数+秒数,ㄴㄹㅁㅇ无归属篇/ㅎ送气音篇/ㅙㅞW行元音篇,不再只跳整集)+四十音视频不自动播(养乐多/延世大/答题卡内视频autoplay=0,点播放才播); jeiki build 2026-12-18i: 手写第二遍判断对错(所有手写入口:章节巩固/40音默写两遍的第2遍+普通手写隐藏描红后的第二遍,逐字与标准字形比对并和一字之差的近形字比较防사/자这类混淆,逐格✓✗标记+错字红字对照+提示写得像哪个字,全对点完成/不对重写这一遍/识别判错可自认写对继续,判断后改笔迹需重新判断,自检加手写判断项) ; jeiki build 2026-12-18h: 所有发音标准女声核对(整句/单词/例句/敬语半语/韩剧动画台词/歌词整句逐词慢速/连播统一优先标准女声预录,停用song91僵硬预录,手机朗读只许韩语女声找不到就不播,中文释义句朗读清洗,缺录音补aud24起新分片)+视频扩充清晰韩语字幕(例句池扩到中韩双语/韩英字幕片段+综艺韩语字幕片段,词干匹配,视频下大字韩语字幕条,高清+关弹幕) ; jeiki build 2026-12-18g: 音乐按钮改TWS版样子(顶部右上角深色药丸🎵播放音乐+收起,收起只留🎵小圆钮,Shout Out不变) ; jeiki build 2026-12-18f: 韩剧句子标准女声改Chang版预录(aud21/22韩剧321句全覆盖+aud23动画已有预录,标准女声/慢速/连播走预录不走机器人,按需加载分片) ; jeiki build 2026-12-18e: 逐模块跟Chang版同步(韩剧改Chang版30段5部剧x6段321句+动画改啵乐乐30段553句,阅读理解逐句跟练合并五按钮原声播放/标准女声/慢速/跟读打分/隐藏翻译+数字跳段+原声标准慢速三连播;章节巩固手写两遍写完才能评分;复习下一张上下都有;消消乐终点惊喜入口;存档展开;答对弹窗按钮置顶;补Chang版4张单词卡;ㅇ养乐多页码修正;进度key不变) ; jeiki build 2026-12-18d: 歌词整句/逐词/慢速改用韩剧跟读同一手机韩语女声(pickVoice/整句.95/慢速.62,逐词.85,歌词文本清洗括号连字符校准,不再播song91/aud16-19僵硬预录)+单词读音放慢.85(40音不拖长)+按钮延迟(歌词不再预热/预载song91分片,预热限流,更多按钮抬手即触发,hover去重)+全页音频互斥(预录/女声朗读/背景乐/视频/跟读录音统一仲裁,异步加载epoch防串播,BGM恢复前查忙,切页停声); jeiki build 2026-12-18c: 遮挡修复(所有弹层抬到导航/音乐条之上+谐音/手写/例句弹窗按钮行吸底不被底栏盖)+单词视频恢复(答对弹窗补回例句片段,清健身时误关); jeiki build 2026-12-18b: 韩剧30部不同剧每部一段名场面+动画补到30段+例句优先综艺片段清健身歌词视频+单词点词优先标准女声录音校准+答错整页教学下一张可点可滑+自检程序(读音字体遮盖段数bug清单)+遮盖修复; jeiki build 2026-12-18: 韩语模块按Chang版同步(40音·音变一屏连学/答完自动下一个音/每5个和元音节点默写/谐音+延世在上学这一张+养乐多在下+跟读打分/例句敬语半语点整句听)+闪退回主页修(记住上次模块重载回原地/渲染出错留在原页不跳目录)+兴趣练习三入口小字去掉; jeiki build 2026-12-17n: 句子读音补齐(台词/全曲歌词/重点表达/句子语法整句1466句预录aud16-20,点句不再靠手机朗读)+9首歌原唱视频补齐(BV逐个核对标题)+例句片段含句含词优先配韩剧片段+40音保持原页延世大在养乐多上面/点卡跳下一个不滑动/每5个和元音节点默写/删独立一览块+底部选项sticky修遮挡+装饰气泡修大圆圈; jeiki build 2026-12-17m: 整句跟读预加载预解码按下即播(song91预载/整句优先预热/已解码同步播/修空缓存) + 17l: 点击延迟优化(按下即反馈/抬手即触发/缓存索引/延后存档/去毛玻璃重绘/预热限流/歌词行局部更新) + 动画韩剧对不上台词的视频全撤(情景对话不配无关视频,例句片段同撤) + 删一分钟自动停提示与三小框; jeiki build 2026-12-17k: 全曲歌词逐句点开讲单词语法+按钮压缩+Shout Out背景音改bgm-shoutout.js按需加载(线上根目录); drama clips 27->30 (도깨비x2+김비서, BV1VA411Y7dn p24/30/35) + longest-key clip match; link icon = jeiki head (assets/icon-jeiki-*.png served by Pages Function, binary cannot push via GitHub connector); progress key unchanged -->
+<!-- jeiki build 2026-12-18o: 推链接(把18m补单词视频+18n源码审计修复一起推到链接,进度key jeiki-korean-v1不变); jeiki build 2026-12-18n: 源码审计修复(语法识别结构化规则修ㄹ/ㄴ接续漏报与던전/러시안/안녕하세요等字串误报+同语法不重复报;跟读改文本匹配度口径,空文本/识别失败不计分,词多重集匹配防虚高,旧识别任务丢弃,权限拒绝明确提示;发音补부엌일[부엉닐]/집일[짐닐]/논일[논닐]/소독약/어학연수 ㄴ添入;自检升级PASS/FAIL/WARN/SKIP四态+词典数据校验+语法60句/发音70例/匹配度测试+迁移兼容与品牌独立性检查,去掉硬编码数量判定,重复词条与RIIZE例句标WARN待人工审核不擅删,进度key jeiki-korean-v1不变); jeiki build 2026-12-18m: 补单词视频(例句片段池并入韩剧/动画原片短片段1314→1537句+词形变体匹配与另外两版同步+歌词片段兜底,单词卡有视频957→1229/3085,语法301→366/579,场景178→190/325,进度key jeiki-korean-v1不变); jeiki build 2026-12-18l: 推链接(把18j养乐多/延世大四十音逐音对齐+18k四十音不自动播+krdict[발음]标准发音标注一起推chang77tonbin/jeiki-korean main,线上jeiki-korean.pages.dev更新到此版,进度key jeiki-korean-v1不变); jeiki build 2026-12-18k: 四十音不自动播+四十音点下一张/答完都不自动播读音(只点听发音才播,视频仍autoplay=0点播放才播,自检加四十音不自动播项,进度key不变); jeiki build 2026-12-18j: 养乐多四十音逐音对齐(抽帧核对每集光标/幻灯片,修正ㅗㅣㅐㅔㅖㅙㅚㅞㅟ等跳转秒数,ㅇ改回发音03期28:00)+延世大逐音对音(40音各自集数+秒数,ㄴㄹㅁㅇ无归属篇/ㅎ送气音篇/ㅙㅞW行元音篇,不再只跳整集)+四十音视频不自动播(养乐多/延世大/答题卡内视频autoplay=0,点播放才播); jeiki build 2026-12-18i: 手写第二遍判断对错(所有手写入口:章节巩固/40音默写两遍的第2遍+普通手写隐藏描红后的第二遍,逐字与标准字形比对并和一字之差的近形字比较防사/자这类混淆,逐格✓✗标记+错字红字对照+提示写得像哪个字,全对点完成/不对重写这一遍/识别判错可自认写对继续,判断后改笔迹需重新判断,自检加手写判断项) ; jeiki build 2026-12-18h: 所有发音标准女声核对(整句/单词/例句/敬语半语/韩剧动画台词/歌词整句逐词慢速/连播统一优先标准女声预录,停用song91僵硬预录,手机朗读只许韩语女声找不到就不播,中文释义句朗读清洗,缺录音补aud24起新分片)+视频扩充清晰韩语字幕(例句池扩到中韩双语/韩英字幕片段+综艺韩语字幕片段,词干匹配,视频下大字韩语字幕条,高清+关弹幕) ; jeiki build 2026-12-18g: 音乐按钮改TWS版样子(顶部右上角深色药丸🎵播放音乐+收起,收起只留🎵小圆钮,Shout Out不变) ; jeiki build 2026-12-18f: 韩剧句子标准女声改Chang版预录(aud21/22韩剧321句全覆盖+aud23动画已有预录,标准女声/慢速/连播走预录不走机器人,按需加载分片) ; jeiki build 2026-12-18e: 逐模块跟Chang版同步(韩剧改Chang版30段5部剧x6段321句+动画改啵乐乐30段553句,阅读理解逐句跟练合并五按钮原声播放/标准女声/慢速/跟读打分/隐藏翻译+数字跳段+原声标准慢速三连播;章节巩固手写两遍写完才能评分;复习下一张上下都有;消消乐终点惊喜入口;存档展开;答对弹窗按钮置顶;补Chang版4张单词卡;ㅇ养乐多页码修正;进度key不变) ; jeiki build 2026-12-18d: 歌词整句/逐词/慢速改用韩剧跟读同一手机韩语女声(pickVoice/整句.95/慢速.62,逐词.85,歌词文本清洗括号连字符校准,不再播song91/aud16-19僵硬预录)+单词读音放慢.85(40音不拖长)+按钮延迟(歌词不再预热/预载song91分片,预热限流,更多按钮抬手即触发,hover去重)+全页音频互斥(预录/女声朗读/背景乐/视频/跟读录音统一仲裁,异步加载epoch防串播,BGM恢复前查忙,切页停声); jeiki build 2026-12-18c: 遮挡修复(所有弹层抬到导航/音乐条之上+谐音/手写/例句弹窗按钮行吸底不被底栏盖)+单词视频恢复(答对弹窗补回例句片段,清健身时误关); jeiki build 2026-12-18b: 韩剧30部不同剧每部一段名场面+动画补到30段+例句优先综艺片段清健身歌词视频+单词点词优先标准女声录音校准+答错整页教学下一张可点可滑+自检程序(读音字体遮盖段数bug清单)+遮盖修复; jeiki build 2026-12-18: 韩语模块按Chang版同步(40音·音变一屏连学/答完自动下一个音/每5个和元音节点默写/谐音+延世在上学这一张+养乐多在下+跟读打分/例句敬语半语点整句听)+闪退回主页修(记住上次模块重载回原地/渲染出错留在原页不跳目录)+兴趣练习三入口小字去掉; jeiki build 2026-12-17n: 句子读音补齐(台词/全曲歌词/重点表达/句子语法整句1466句预录aud16-20,点句不再靠手机朗读)+9首歌原唱视频补齐(BV逐个核对标题)+例句片段含句含词优先配韩剧片段+40音保持原页延世大在养乐多上面/点卡跳下一个不滑动/每5个和元音节点默写/删独立一览块+底部选项sticky修遮挡+装饰气泡修大圆圈; jeiki build 2026-12-17m: 整句跟读预加载预解码按下即播(song91预载/整句优先预热/已解码同步播/修空缓存) + 17l: 点击延迟优化(按下即反馈/抬手即触发/缓存索引/延后存档/去毛玻璃重绘/预热限流/歌词行局部更新) + 动画韩剧对不上台词的视频全撤(情景对话不配无关视频,例句片段同撤) + 删一分钟自动停提示与三小框; jeiki build 2026-12-17k: 全曲歌词逐句点开讲单词语法+按钮压缩+Shout Out背景音改bgm-shoutout.js按需加载(线上根目录); drama clips 27->30 (도깨비x2+김비서, BV1VA411Y7dn p24/30/35) + longest-key clip match; link icon = jeiki head (assets/icon-jeiki-*.png served by Pages Function, binary cannot push via GitHub connector); progress key unchanged -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -1405,7 +1405,7 @@ var KR_DBL={3:[1,9],5:[4,12],6:[4,-1],9:[8,0],10:[8,6],11:[8,7],12:[8,9],13:[8,1
 var KR_TENSE={0:1,3:4,7:8,9:10,12:13};
 var KR_ASP={0:15,3:16,7:17,12:14};
 var KR_PREFIX_EXC={"값어치":"가버치","촛불":"초뿔","바닷가":"바닷까","뒷문":"뒨문","깻잎":"깬닙","콧물":"콘물","잇몸":"인몸","뱃머리":"밴머리","아랫니":"아랜니","윗니":"윈니","햇빛":"핻삗","샛길":"샏낄","뒷길":"뒫낄","냇가":"냇까","고깃집":"고기찝","순댓국":"순댇꾹","김칫국":"김칟꾹","전셋집":"전섣찝","우윳빛":"우윧삗","길거리":"길꺼리","술집":"술찝","열쇠":"열쐬","줄넘기":"줄럼끼","의견란":"의견난","생산량":"생산냥","결단력":"결딴녁","공권력":"공꿘녁","동원령":"동원녕","상견례":"상견녜","횡단로":"횡단노","이원론":"이원논","입원료":"이붠뇨","인력":"인녁","전력":"전녁","십육":"심뉵","육월":"유궐","겉옷":"거돋","속옷":"소곧","한라산":"할라산","갈등":"갈뜽","발전":"발쩐","물질":"물찔","설정":"설쩡","결정":"결쩡","일정":"일쩡","열정":"열쩡","실수":"실쑤","필수":"필쑤","일시":"일씨","실시":"실씨","발생":"발쌩","달성":"달썽","절도":"절또","철도":"철또"};
-var KR_NADD={"색연필":1,"솜이불":1,"한여름":1,"맨입":1,"꽃잎":1,"나뭇잎":2,"담요":1,"식용유":2,"영업용":2,"막일":1,"눈요기":1,"물약":1,"서울역":2,"휘발유":2,"직행열차":2,"맨일":1,"눈약":1,"웬일":1};
+var KR_NADD={"색연필":1,"솜이불":1,"한여름":1,"맨입":1,"꽃잎":1,"나뭇잎":2,"담요":1,"식용유":2,"영업용":2,"막일":1,"눈요기":1,"물약":1,"서울역":2,"휘발유":2,"직행열차":2,"맨일":1,"눈약":1,"웬일":1,"부엌일":2,"집일":1,"논일":1,"소독약":2,"어학연수":2};
 var KR_BOUND=["맛있","멋있","맛없","멋없"];
 var KR_STEM_TENSE=["앉","얹","닮","삶","젊","넓","짧","핥","훑","떫"];
 var KR_STEM_TENSE_END={"감":"다지자게소고","신":"다지자게소"};
@@ -2041,7 +2041,7 @@ function homeHTML(){
     +'<img src="'+IMG[g.skin+"-"+g.m]+'" alt="'+g.name+'">'
     +'<span class="mmain"><span class="mname">'+m[1]+'</span><span class="mdesc">'+m[2]+'</span></span>'
     +'<span class="mgo">›</span></button>';}).join("")
-  +'</div>'+saveHTML()+'<div class="savebox"><h3>自检</h3><p class="savenote">检查读音、字体、遮盖、动画/韩剧段数和基础板块有没有 bug。</p><div class="savebtns"><button class="primary" data-selfcheck="1">运行自检</button></div><div id="selfcheckout"></div></div>';
+  +'</div>'+saveHTML()+'<div class="savebox"><h3>自检</h3><p class="savenote">检查词典数据、语法识别、发音规则、跟读匹配度、音频索引、学习记录迁移和页面遮盖。结果分 PASS 通过 / FAIL 有问题 / WARN 待人工审核 / SKIP 当前环境测不了。</p><div class="savebtns"><button class="primary" data-selfcheck="1">运行自检</button></div><div id="selfcheckout"></div></div>';
   return html;
 }
 /* ---------- 刷卡页：单词/语法/句子统一大玻璃卡，左滑下一张、右滑上一张 ---------- */
@@ -2181,7 +2181,7 @@ function deckHTML(stage){
     +'<button class="readbtn" data-sound-read="'+c.id+'"'+(c.stage==="sounds"?' style="grid-column:1/-1"':"")+'>🎙 跟读打分</button>'
     +'<div class="video-slot" style="grid-column:1/-1"></div></div>'
     +'<div id="scorebox" class="soundscore">'
-    +((typeof scoreResult!=="undefined"&&scoreResult&&scoreResult.song==="40音 · "+c.prompt)?'<p class="note">跟读 '+scoreResult.score+' 分 · 你读的：'+esc(scoreResult.heard)+' · 跟读句：'+esc(scoreResult.line)+'</p>':"")
+    +((typeof scoreResult!=="undefined"&&scoreResult&&scoreResult.song==="40音 · "+c.prompt)?'<p class="note">跟读文本匹配度 '+scoreResult.score+' 分（识别文本与原句的匹配，不是发音准确度）· 你读的：'+esc(scoreResult.heard)+' · 跟读句：'+esc(scoreResult.line)+'</p>':"")
     +'</div>':"")
   +'<div class="deckq">'+esc(c.q)+'</div>'
   +(!revealed?'<div class="hint">'+(stage==="intro"?"听发音，点一个答案，自动跳到下一个音":"选答案，或左滑下一张 · 右滑上一张")+'</div>':"")
@@ -2429,96 +2429,124 @@ function pronounceRaw(line){
   });
   return out.replace(/\s+-\s+/g," ").replace(/- /g," ").replace(/ -/g," ");
 }
+/* 语法识别（审计修复）：结构化规则——区分接续形式与词边界，避免相同字串误认。
+   每条为 [匹配器, 说明, 语义组]；同一语义组只报一条，具体规则排在通用规则前，
+   避免「-지 마세요」同时报出 -세요/-지 마 这类重复误报。
+   匹配器可以是正则，也可以是函数（处理 ㄹ/ㄴ 终声这类正则写不出的接续条件）。 */
+function grammarJongBefore(line,jong,suffixRe){
+  /* 找「带指定终声的音节 + 后缀」，如 할게요(ㄹ+게요)、간 후에(ㄴ+후에)、갈 때(ㄹ+때) */
+  var s=String(line||""),re=new RegExp("([가-힣])"+suffixRe,"g"),m;
+  while((m=re.exec(s))!==null){
+    if((m[1].charCodeAt(0)-0xAC00)%28===jong)return true;
+  }
+  return false;
+}
 var GRAMMAR_PATTERNS=[
- [/아 주세요|어 주세요|해 주세요/,"-아/어 주세요：请帮我…（礼貌请求）"],
- [/고 싶/,"-고 싶어요：想做…"],
- [/아도 돼|어도 돼|해도 돼|아도 되|어도 되/,"-아/어도 돼요：可以…（许可）"],
- [/아야 돼|어야 돼|해야 돼|아야 해|어야 해|해야 해/,"-아/어야 돼요/해요：必须…"],
- [/지 마세요/,"-지 마세요：请不要…（礼貌禁止）"],
- [/아 보세요|어 보세요|해 보세요|아 봐|어 봐|해 봐/,"-아/어 보세요：试试…"],
- [/ㄹ게요|을게요/,"-(으)ㄹ게요：我会…（承诺/意愿）"],
- [/겠습니다/,"-겠습니다：郑重意志/将来（正式）"],
- [/아서|어서|해서/,"-아/어서：因为…所以…；然后…"],
- [/ㄹ까요|을까요/,"-(으)ㄹ까요?：…好吗？（提议/询问）"],
- [/네요/,"-네요：…呢（感叹/新发现）"],
- [/군요|구나/,"-군요/구나：原来…啊（感叹）"],
- [/거든요|거든/,"-거든요：因为…嘛（说明理由）"],
- [/고 있/,"-고 있어요：正在…"],
- [/아 있|어 있/,"-아/어 있어요：…着（状态持续）"],
- [/아 버리|어 버리|해 버리/,"-아/어 버리다：干脆…了（完成/遗憾）"],
- [/ㄹ 수 없|을 수 없/,"-(으)ㄹ 수 없어요：不能…"],
- [/ㄹ 수 있|을 수 있/,"-(으)ㄹ 수 있어요：能…"],
- [/기 전에/,"-기 전에：在…之前"],
- [/ㄴ 후에|은 후에|ㄴ 뒤|은 뒤/,"-(으)ㄴ 후에：…之后"],
- [/때문에/,"-때문에：因为…"],
- [/ㄹ 때|을 때/,"-(으)ㄹ 때：…的时候"],
- [/ㄹ 거예요|을 거예요|ㄹ 거야|을 거야/,"-(으)ㄹ 거예요：会…（将来/推测）"],
- [/어 드릴|해 드릴|아 드릴/,"-아/어 드리다：为长辈做…（谦语）"],
- [/세요/,"-(으)세요：请…（敬语请求）"],
- [/입니다|이에요|예요/,"-입니다/이에요：是…（判断）"],
- [/이기엔|이기에는/,"-이기엔：说是…却（比预想更…），如 친구이기엔「说是朋友却…」"],
- [/보다/,"-보다：比…（比较），后面接比较的对象"],
- [/싶어|싶다/,"-고 싶어：想做…（第一人称愿望）"],
- [/지 마|지마/,"-지 마：不要做…（반말 금지）"],
- [/좋겠어|좋겠다/,"-았/었으면 좋겠어：希望…就好了"],
- [/처럼/,"-처럼：像…一样"],
- [/까지/,"-까지：直到…为止"],
- [/지 않고/,"-지 않고：不…而…"],
- [/아줘|어줘|해줘/,"-아/어 줘：请帮我做…"],
- [/줄 텐데|ㄹ 텐데|을 텐데/,"-(으)ㄹ 텐데：本来会/应该会…（带惋惜或推测）"],
- [/잖아|잖아요/,"-잖아：不是…嘛（提醒对方已知的事）"],
- [/거야|거예요/,"-(으)ㄴ/는 거야：就是…（强调说明）"],
- [/같아|같다/,"-은/는 것 같아：好像…"],
- [/던/,"-던：曾经…的（回想过去状态）"],
- [/아도|어도|해도/,"-아/어도：即使…也…"],
- [/지만/,"-지만：虽然…但是…"],
- [/면서|면서도/,"-(으)면서：一边…一边…"],
- [/향해/,"-을/를 향해：朝着…"],
- [/대신/,"-대신：代替…"],
- [/말곤|말고는/,"-말곤：除了…之外"],
- [/뿐인|뿐이/,"-뿐인：唯一的…"],
- [/는 게|는 것/,"-는 게/것：…这件事（动词名词化）"],
- [/는 이유|는 이유/,"-는 이유：…的理由"],
- [/기엔/,"-기엔：要说是…的话"],
- [/러|으러/,"-(으)러：去做…（目的）"],
- [/려고/,"-(으)려고：打算/为了…"],
- [/니까|으니까/,"-(으)니까：因为…所以…"],
- [/는데|은데/,"-는데/은데：…呢（背景/转折铺垫）"],
- [/겠어|겠다/,"-겠-：推测/意志，如 좋겠어"],
- [/았어|었어|했어/,"-았/었어：过去式（반말）"],
- [/자[.!?]?$/,"-자：一起…吧（朋友间提议）"],
- [/(아|어)[.!?]?$/,"-아/어：반말现在式结尾，朋友间说话最常见"]
+ [/(?:아|어|여|해|셔|와|봐|줘|려|켜|내|세) 주세요/,"-아/어 주세요：请帮我…（礼貌请求）","request",["honorific-request"]],
+ [/(?:아|어|여|해|와|봐) 드(?:리|릴)/,"-아/어 드리다：为长辈做…（谦语）","humble"],
+ [/고 싶(?:어|다|어요|습니다|은|지|네요)/,"-고 싶어요：想做…","want"],
+ [/(?:아도|어도|해도|와도|봐도) (?:돼|되)/,"-아/어도 돼요：可以…（许可）","permission",["concessive"]],
+ [/(?:아야|어야|해야|와야|봐야) (?:돼|해|되)/,"-아/어야 돼요/해요：必须…","obligation"],
+ [/지 마세요/,"-지 마세요：请不要…（礼貌禁止）","prohibit",["honorific-request"]],
+ [/(?:아|어|해|와|봐) 보(?:세요|자|면|고|는)/,"-아/어 보세요：试试…","try",["honorific-request"]],
+ [function(l){return grammarJongBefore(l,8,"게요");},"-(으)ㄹ게요：我会…（承诺/意愿）","promise"],
+ [/겠습니다/,"-겠습니다：郑重意志/将来（正式）","formal-future"],
+ [function(l){return grammarJongBefore(l,8,"까요");},"-(으)ㄹ까요?：…好吗？（提议/询问）","suggest"],
+ [/(?:아서|어서|해서|파서|와서|가서|봐서|써서|커서|퍼서|줘서|려서|여서)(?=[\s,])/,"-아/어서：因为…所以…；然后…","reason-seq"],
+ [/네요(?=[.!?~\s]|$)/,"-네요：…呢（感叹/新发现）","exclaim-ne"],
+ [/(?:군요|구나)(?=[.!?~\s]|$)/,"-군요/구나：原来…啊（感叹）","exclaim-gun"],
+ [/거든(?:요)?(?=[.!?~\s]|$)/,"-거든요：因为…嘛（说明理由）","geodeun"],
+ [/고 있(?:어|다|는|지|네요|습니다)/,"-고 있어요：正在…","progressive"],
+ [/(?:아|어|여|해|려|나|져|와) 있(?:어|다|는|지|네요)/,"-아/어 있어요：…着（状态持续）","result-state"],
+ [/(?:아|어|해|와|봐) 버(?:리|렸|려|릴)/,"-아/어 버리다：干脆…了（完成/遗憾）","completion"],
+ [/[가-힣] 수 없/,"-(으)ㄹ 수 없어요：不能…","cannot"],
+ [/[가-힣] 수 있/,"-(으)ㄹ 수 있어요：能…","can"],
+ [/기 전에/,"-기 전에：在…之前","before"],
+ [function(l){return grammarJongBefore(l,4,"\\s(?:후에|뒤에|뒤)(?=[\\s,.!?]|$)")||grammarJongBefore(l,4,"\\s후(?=[\\s,.!?]|$)");},"-(으)ㄴ 후에/뒤에：…之后","after"],
+ [/때문에/,"-때문에：因为…","because"],
+ [function(l){return grammarJongBefore(l,8,"\\s때(?=[\\s,.!?]|$)");},"-(으)ㄹ 때：…的时候","when"],
+ [function(l){return grammarJongBefore(l,8,"\\s거(?:예요|야|에요|다)(?=[.!?~\\s]|$)");},"-(으)ㄹ 거예요：会…（将来/推测）","future"],
+ [/이기엔|이기에는/,"-이기엔：说是…却（比预想更…），如 친구이기엔「说是朋友却…」","igien",["gien"]],
+ [/[가-힣]+보다(?=[\s도]|[.!?]|$)/,"-보다：比…（比较），前面是比较的对象","compare"],
+ [/지 마(?=[.!?~\s]|$)|지마(?=[.!?]|$)/,"-지 마：不要做…（반말 금지）","prohibit"],
+ [/(?:았|었|했|으면|면) 좋겠/,"-았/었으면 좋겠어：希望…就好了","wish",["get"]],
+ [/[가-힣]+처럼(?=[\s]|[.!?]|$)/,"-처럼：像…一样","like"],
+ [/[가-힣]+까지(?=[\s는도]|[.!?]|$)/,"-까지：直到…为止","until"],
+ [/지 않고/,"-지 않고：不…而…","without"],
+ [/(?:아|어|해|와|봐|려|켜|내)줘/,"-아/어 줘：请帮我做…","request-casual",["casual-present"]],
+ [/텐데(?=[.!?~\s]|$)/,"-(으)ㄹ 텐데：本来会/应该会…（带惋惜或推测）","tende"],
+ [/잖아(?:요)?(?=[.!?~\s]|$)/,"-잖아：不是…嘛（提醒对方已知的事）","jana"],
+ [/(?:는|은|인|한|간|온|된) 거(?:야|예요|에요)(?=[.!?~\s]|$)/,"-(으)ㄴ/는 거야：就是…（强调说明）","geoya"],
+ [/(?:것|거) 같(?:아|다|아요|은|네요)/,"-은/는 것 같아：好像…","seems"],
+ [/(?:았던|었던|했던|던)(?=\s)/,"-던：曾经…的（回想过去状态）","retrospective"],
+ [/(?:아도|어도|해도|와도|봐도)(?=[\s,])/,"-아/어도：即使…也…","concessive"],
+ [/지만(?=[\s,])/,"-지만：虽然…但是…","but"],
+ [/면서(?:도)?(?=[\s,])/,"-(으)면서：一边…一边…","while"],
+ [/[가-힣](?:을|를)?\s?향해(?=[\s]|[.!?]|$)/,"-을/를 향해：朝着…","toward"],
+ [/(?:[가-힣]\s)?대신(?=[\s]|[.!?]|$)/,"-대신：代替…","instead"],
+ [/말곤|말고는/,"-말곤/말고는：除了…之外","except"],
+ [/뿐(?:인|이야|이에요|이다|이)(?=[\s.!?]|$)/,"-뿐이다/뿐인：仅仅…、唯一的…","only"],
+ [/는 (?:게|것)(?=[\s.!?]|$)/,"-는 게/것：…这件事（动词名词化）","nominal"],
+ [/는 이유/,"-는 이유：…的理由","reason-noun"],
+ [/기엔/,"-기엔：要说是…的话","gien"],
+ [/(?:으러|[가-힣]러)(?=\s)/,"-(으)러：去做…（目的）","purpose-go"],
+ [/려고(?=[\s,])/,"-(으)려고：打算/为了…","intention"],
+ [/(?:으니까|니까)(?=[\s,])/,"-(으)니까：因为…所以…","because-nikka"],
+ [/(?:는데|은데)(?=[\s,.!?]|$)/,"-는데/은데：…呢（背景/转折铺垫）","background"],
+ [/겠(?:어|다|어요|네요|지)(?=[.!?~\s]|$)/,"-겠-：推测/意志，如 좋겠어","get"],
+ [/(?:았|었|했|봤|갔|왔|잤|샀|탔|났|졌|렸|켰|냈|셨)(?:어|어요|습니다|다|지|네|군요|고)?(?=[.!?~\s,]|$)/,"-았/었-：过去式","past"],
+ [/(?:^|\s)(?!안녕하세요)[가-힣]+세요(?=[.!?~\s]|$)/,"-(으)세요：请…（敬语请求）","honorific-request"],
+ [/(?:입니다|이에요|(?:^|[^거])예요)(?=[.!?~\s]|$)/,"-입니다/이에요：是…（判断）","copula"],
+ [/자[.!?]?$/,"-자：一起…吧（朋友间提议）","letus"],
+ [function(l){return /(?:아|어|해|와|봐|줘|려|켜|내|져|펴|가)[.!?]?$/.test(l)&&!/(?:았|었|했|봤|갔|왔|잤|샀|탔|났|졌|렸|켰|냈|셨)어[.!?]?$/.test(l);},"-아/어：반말现在式结尾，朋友间说话最常见","casual-present"]
 ];
 var grammarNotesCache={};
 function grammarNotes(line){
+  line=String(line==null?"":line);
   if(grammarNotesCache.hasOwnProperty(line))return grammarNotesCache[line];
-  var notes=[];
-  GRAMMAR_PATTERNS.forEach(function(p){if(p[0].test(line)&&notes.indexOf(p[1])<0)notes.push(p[1]);});
-  notes=notes.slice(0,4);grammarNotesCache[line]=notes;return notes;
+  var notes=[],seenGroups={};
+  GRAMMAR_PATTERNS.forEach(function(p){
+    if(notes.length>=4)return;
+    var group=p[2]||p[1];
+    if(seenGroups[group])return;
+    var hit=(typeof p[0]==="function")?p[0](line):p[0].test(line);
+    if(hit&&notes.indexOf(p[1])<0){notes.push(p[1]);seenGroups[group]=1;(p[3]||[]).forEach(function(g){seenGroups[g]=1;});}
+  });
+  grammarNotesCache[line]=notes;return notes;
 }
 function lineTokens(line){
-  return String(line).split(/\s+/).filter(Boolean);
+  return String(line==null?"":line).split(/\s+/).filter(Boolean);
 }
-function normText(t){return String(t||"").toLowerCase().replace(/[^가-힣a-z0-9]/g,"");}
+function normText(t){return String(t==null?"":t).toLowerCase().replace(/[^가-힣a-z0-9]/g,"");}
 function editDist(a,b){
-  var m=a.length,n=b.length,dp=[];
-  for(var i=0;i<=m;i++){dp.push([i]);for(var j=1;j<=n;j++)dp[i].push(i===0?j:0);}
-  for(var i2=1;i2<=m;i2++)for(var j2=1;j2<=n;j2++){
-    dp[i2][j2]=Math.min(dp[i2-1][j2]+1,dp[i2][j2-1]+1,dp[i2-1][j2-1]+(a[i2-1]===b[j2-1]?0:1));
+  a=String(a==null?"":a);b=String(b==null?"":b);
+  var m=a.length,n=b.length,prev=[],cur=[],i,j;
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){
+    cur[0]=i;
+    for(j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    var tmp=prev;prev=cur;cur=tmp;
   }
-  return dp[m][n];
+  return prev[n];
 }
+/* 跟读文本匹配度（审计修复）：只比较语音识别文本与原句文本，不是音素级发音准确度。
+   空文本返回 null（识别失败，不计分）；词匹配用多重集精确匹配，
+   不再用字符串包含，避免「读一个词蹭满分」和重复词虚高。 */
 function scoreReading(target,heard){
   var a=normText(target),b=normText(heard);
-  if(!a||!b)return 0;
+  if(!a||!b)return null;
   var charSim=1-editDist(a,b)/Math.max(a.length,b.length);
   var tt=lineTokens(target).map(normText).filter(Boolean);
   var ht=lineTokens(heard).map(normText).filter(Boolean);
-  var hit=0;
-  tt.forEach(function(t){if(ht.indexOf(t)>=0||b.indexOf(t)>=0)hit++;});
-  var tokenSim=tt.length?hit/tt.length:0;
+  var pool={},hit=0;
+  ht.forEach(function(t){pool[t]=(pool[t]||0)+1;});
+  tt.forEach(function(t){if(pool[t]>0){pool[t]--;hit++;}});
+  var tokenSim=(tt.length||ht.length)?hit/Math.max(tt.length,ht.length):0;
   return Math.max(0,Math.min(100,Math.round(100*(0.6*charSim+0.4*tokenSim))));
 }
+var readingSeq=0;
 function startReading(song,lineObj,btn){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   var box=document.getElementById("scorebox");
@@ -2527,33 +2555,65 @@ function startReading(song,lineObj,btn){
     return;
   }
   stopAllAudio(); /* 跟读录音前停掉预录/女声/背景乐/视频，麦克风只听你的声音 */
-  recog=new SR();
-  recog.lang="ko-KR";recog.interimResults=false;recog.maxAlternatives=1;
+  var seq=++readingSeq; /* 旧识别任务的回调一律丢弃，不覆盖新任务 */
+  if(recog){try{recog.abort();}catch(e){}recog=null;}
+  var mine=new SR();recog=mine;
+  mine.lang="ko-KR";mine.interimResults=false;mine.maxAlternatives=1;mine.continuous=false;
+  var settled=false;
+  function restoreBtn(){if(btn&&btn.isConnected){btn.disabled=false;btn.textContent="🎙 跟读打分";}}
+  function fail(msg){
+    if(seq!==readingSeq||settled)return;
+    settled=true;
+    if(window.bgmResumeSoon)bgmResumeSoon(700);
+    restoreBtn();
+    var b2=document.getElementById("scorebox")||box;
+    if(b2)b2.innerHTML='<p class="note">'+esc(msg)+'</p>';
+  }
   if(btn){btn.disabled=true;btn.textContent="🎙 听你读…读完这一句";}
   if(box)box.innerHTML='<p class="note">正在听，照着这一句读出来…</p>';
-  recog.onresult=function(ev){
-    var heard=ev.results[0][0].transcript;
+  mine.onresult=function(ev){
+    if(seq!==readingSeq||settled)return;
+    var parts=[];
+    try{
+      for(var i=0;i<ev.results.length;i++){
+        var r=ev.results[i];
+        if(r&&r.isFinal&&r[0]&&r[0].transcript)parts.push(String(r[0].transcript).trim());
+      }
+      if(!parts.length&&ev.results[0]&&ev.results[0][0])parts.push(String(ev.results[0][0].transcript||"").trim());
+    }catch(e){}
+    /* 去掉连续重复的识别结果，避免同一句被重复计入 */
+    var dedup=[];
+    parts.forEach(function(p){if(p&&dedup[dedup.length-1]!==p)dedup.push(p);});
+    var heard=dedup.join(" ").trim();
     var score=scoreReading(lineObj.line,heard);
+    if(score===null){fail("没听清你读的内容，这次不计分。靠近一点再读一次。");return;}
+    settled=true;
     scoreResult={song:song.title,line:lineObj.line,heard:heard,score:score};
     markCheckin();
     if(!store.scores)store.scores={};
     var key=song.title+"|"+lineObj.line;
     if(!store.scores[key]||store.scores[key]<score)store.scores[key]=score;
     save();render();
-    if(score>=80)celebrate(true,"songs",false,"★ 跟读 "+score+" 分!");
+    if(score>=80)celebrate(true,"songs",false,"★ 跟读文本匹配度 "+score+" 分!");
   };
-  recog.onerror=function(ev){
+  mine.onerror=function(ev){
+    var err=(ev&&ev.error)||"";
+    if(err==="aborted")return; /* 被新任务取代，静默 */
+    var msg="没听清，这次不计分。靠近一点再读一次。";
+    if(err==="not-allowed"||err==="service-not-allowed")msg="麦克风权限被拒绝，这次不计分。到浏览器设置里允许麦克风，再点一次跟读。";
+    else if(err==="no-speech")msg="没听到声音，这次不计分。点跟读后马上照着读出来。";
+    else if(err==="audio-capture")msg="找不到麦克风，这次不计分。检查一下设备再试。";
+    else if(err==="network")msg="语音识别需要联网，这次不计分。连上网再试。";
+    fail(msg);
+  };
+  mine.onend=function(){
+    if(seq!==readingSeq)return;
     if(window.bgmResumeSoon)bgmResumeSoon(700);
-    if(btn){btn.disabled=false;btn.textContent="🎙 跟读打分";}
-    if(box)box.innerHTML='<p class="note">没听清（'+esc(ev.error||"出错了")+'）。检查麦克风权限，靠近一点再读一次。</p>';
+    restoreBtn();
+    if(recog===mine)recog=null;
   };
-  recog.onend=function(){
-    if(window.bgmResumeSoon)bgmResumeSoon(700);
-    if(btn&&btn.isConnected){btn.disabled=false;btn.textContent="🎙 跟读打分";}
-  };
-  try{recog.start();}catch(e){
-    if(box)box.innerHTML='<p class="note">录音没启动，再点一次试试。</p>';
-    if(btn){btn.disabled=false;btn.textContent="🎙 跟读打分";}
+  try{mine.start();}catch(e){
+    fail("录音没启动，这次不计分，再点一次试试。");
   }
 }
 /* ---------- 兴趣练习：三模块入口 → 点进去像单词卡一样逐句学，视频直接嵌在卡里 ---------- */
@@ -2686,7 +2746,7 @@ function clipHTML(tab,group){
     +'<button data-std-say="'+esc(l.ko)+'" aria-label="标准女声听第 '+(i+1)+' 句">🔊 标准女声</button>'
     +'<button data-slow-say="'+esc(l.ko)+'" aria-label="慢速听第 '+(i+1)+' 句">🐢 慢速</button>'
     +'<button class="dark" data-clip-score="'+esc(l.ko)+'" aria-label="跟读第 '+(i+1)+' 句打分">🎙 跟读打分</button>'
-    +(best?'<span class="pracbest">最高 '+best+' 分</span>':"")
+    +(best?'<span class="pracbest">最高匹配度 '+best+' 分</span>':"")
     +'</div></div></div>';
   });
   html+='</div></div>'
@@ -2716,7 +2776,7 @@ function clipPracticeHTML(tab,cur){
   lines.forEach(function(l,i){
     var best=store.scores&&store.scores[cur.group+"|"+l.ko];
     html+='<div class="pracrow"><span class="lineno">'+(i+1)+'</span>'
-    +'<div class="pracko">'+markHotHTML(l.ko,hot)+(best?' <span class="pracbest">最高 '+best+' 分</span>':"")+'</div>'
+    +'<div class="pracko">'+markHotHTML(l.ko,hot)+(best?' <span class="pracbest">最高匹配度 '+best+' 分</span>':"")+'</div>'
     +'<div class="pracbtns"><button data-std-say="'+esc(l.ko)+'" aria-label="听第 '+(i+1)+' 句">🔊</button>'
     +'<button data-slow-say="'+esc(l.ko)+'" aria-label="慢速听第 '+(i+1)+' 句">🐢</button>'
     +'<button class="dark" data-clip-score="'+esc(l.ko)+'" aria-label="跟读第 '+(i+1)+' 句打分">🎙</button></div></div>';
@@ -2819,7 +2879,7 @@ function songsHTML(){
      +(fullBvid?'<button class="fullorig" data-video="'+fullBvid+'" data-start="0" data-keep-label="1">▶ 原唱视频</button>':"")
      +'</div><div class="fullorigslot"><div class="video-slot"></div></div>'
     :'<div class="decktop"><button class="iback" data-interest-back="1">‹ 三个模块</button>'
-     +'<h2>'+m.name+'</h2><span class="cnt">'+(idx+1)+'/'+flat.length+(best?' · 最高 '+best+'分':'')+'</span></div>'
+     +'<h2>'+m.name+'</h2><span class="cnt">'+(idx+1)+'/'+flat.length+(best?' · 最高匹配度 '+best+'分':'')+'</span></div>'
      +'<div class="deckprog"><i style="transform:scaleX('+((idx+1)/flat.length)+')"></i></div>')
   +((tab==="drama"||tab==="anime")?'<div class="dramacat"><div class="dramacatnote">'+(tab==="drama"?"第1批 30段 · 持续更新中 · 搞笑一家人1-6 / 机智医生生活7-12 / 请回答1988 13-18 / 未生19-24 / 秘密森林25-30 · 点数字跳段":"啵乐乐30段 · 每段约一分半 · 点数字跳段")+'</div><div class="dramachips">'+flat.map(function(d,i){return '<button class="dramachip'+(i===idx?' on':'')+'" data-interest-jump="'+i+'" title="'+esc(d.group)+'">'+(i+1)+'</button>';}).join("")+'</div></div>':"")
   +(tab==="songs"?fullSongHTML15(cur,flat):"")
@@ -2864,8 +2924,8 @@ function songsHTML(){
   if(scoreResult&&scoreResult.song===cur.group&&(cur.clip||scoreResult.line===cur.line)){
     var sc=scoreResult.score;
     html+='<div class="scoreresult"><div class="scorebig">'+sc+'<span>分</span></div>'
-    +'<div>'+(cur.clip?'<p class="note">跟读的这一句：'+esc(scoreResult.line)+'</p>':"")+'<p>你读的：'+esc(scoreResult.heard)+'</p>'
-    +'<p class="note">'+(sc>=90?"读得非常准，几乎和标准发音一样了。":sc>=80?"读得很准，再顺一遍连音就完美了。":sc>=60?"大方向对了，点每个词听一遍，再跟读一次。":"先点「慢速逐字」听熟，一个词一个词跟，再读整句。")+'</p></div></div>';
+    +'<div><p class="note"><b>跟读文本匹配度</b>（语音识别文本与原句的匹配，不是发音准确度）</p>'+(cur.clip?'<p class="note">跟读的这一句：'+esc(scoreResult.line)+'</p>':"")+'<p>你读的：'+esc(scoreResult.heard)+'</p>'
+    +'<p class="note">'+(sc>=90?"识别文本几乎和原句一致。":sc>=80?"识别文本和原句很接近，再顺一遍连音。":sc>=60?"大方向对了，点每个词听一遍，再跟读一次。":"先点「慢速逐字」听熟，一个词一个词跟，再读整句。")+'</p></div></div>';
   }
   html+='</div></section>'
   +'<div class="thumbzone"><div class="decknav">'
@@ -5010,28 +5070,26 @@ document.addEventListener("click",function(e){
 
 
 
-/* ---------- 自检程序：读音/字体/遮盖/数据/bug 清单 ---------- */
+/* ---------- 自检程序（审计修复）：内容正确性优先，PASS/FAIL/WARN/SKIP 四态 ----------
+   PASS 通过；FAIL 确认有问题；WARN 需人工审核；SKIP 当前环境无法测试。
+   不用硬编码数量冒充验证：数量只报告，判定看数据完整性与规则测试结果。 */
 window.__pageErrors=window.__pageErrors||[];
 window.addEventListener("error",function(e){try{window.__pageErrors.push(String(e.message||e.type));}catch(x){}});
 function runSelfCheck(){
   var rows=[];
-  function add(name,ok,detail){rows.push({name:name,ok:ok,detail:detail||""});}
+  function add(name,status,detail){rows.push({name:name,status:status,detail:detail||""});}
   try{
     var byStage={};CARDS.forEach(function(c){byStage[c.stage]=(byStage[c.stage]||0)+1;});
-    add("卡片数量",CARDS.length>0,"共"+CARDS.length+"张 单词"+(byStage.words||0)+" 语法"+(byStage.grammar||0)+" 句子"+(byStage.scenes||0)+" 40音"+(byStage.sounds||0)+" 音变"+(byStage.changes||0));
+    add("卡片数量","PASS","共"+CARDS.length+"张 单词"+(byStage.words||0)+" 语法"+(byStage.grammar||0)+" 句子"+(byStage.scenes||0)+" 40音"+(byStage.sounds||0)+" 音变"+(byStage.changes||0)+"（数量仅报告，不作判定）");
     var animeFlat=interestFlat("anime"),dramaFlat=interestFlat("drama");
-    var animeN=animeFlat.length,dramaN=dramaFlat.length;
     var animeLines=animeFlat.reduce(function(a,x){return a+(x.clip?x.clip.lines.length:0);},0);
     var dramaLines=dramaFlat.reduce(function(a,x){return a+(x.clip?x.clip.lines.length:0);},0);
-    add("动画30段",animeN===30&&animeLines===553,"当前"+animeN+"段 "+animeLines+"句（啵乐乐，与Chang版同一套）");
-    var dramaShows={};dramaFlat.forEach(function(x){var m=String(x.group).match(/搞笑一家人|机智医生生活|请回答1988|未生|秘密森林/);if(m)dramaShows[m[0]]=(dramaShows[m[0]]||0)+1;});
-    add("韩剧30段",dramaN===30&&dramaLines===321&&Object.keys(dramaShows).length===5,"当前"+dramaN+"段 "+dramaLines+"句 5部剧各"+Object.keys(dramaShows).map(function(k){return dramaShows[k];}).join("/")+"段（与Chang版同一套）");
+    var badSeg=animeFlat.concat(dramaFlat).filter(function(x){return !x.clip||!x.clip.lines||!x.clip.lines.length||x.clip.lines.some(function(l){return !l[1]||!l[2];});}).length;
+    add("动画/韩剧片段完整性",badSeg===0?"PASS":"FAIL","动画"+animeFlat.length+"段"+animeLines+"句 · 韩剧"+dramaFlat.length+"段"+dramaLines+"句 · 缺台词/翻译段落"+badSeg+"段");
     var fiveHtml=dramaFlat.length?clipHTML("drama",dramaFlat[0].group):"";
     var fiveOk=["原声播放","标准女声","慢速","跟读打分","隐藏翻译"].every(function(w){return fiveHtml.indexOf(w)>=0;});
-    add("韩剧合并五按钮",fiveOk,"阅读理解·逐句跟练合并：原声播放/标准女声/慢速/跟读打分/隐藏翻译自测");
-    var dramaStdHit=dramaFlat.reduce(function(a,x){return a+(x.clip?x.clip.lines.filter(function(l){return NEWIDX[l[1]]>=21;}).length:0);},0);
-    add("韩剧标准女声预录",dramaStdHit===321,"韩剧"+dramaStdHit+"/321句有Chang版标准女声预录(aud21/22)，不走机器人朗读");
-    add("逐模块同步",typeof openWrite==="function"&&drillHTML.toString().indexOf("data-drill-write")>=0&&matchHTML.toString().indexOf("data-final-surprise")>=0,"目录存档展开/40音默写/单词语法句子整页教学/巩固手写门禁/消消乐终点惊喜/兴趣三入口/复习上下下一张");
+    add("韩剧合并五按钮",fiveOk?"PASS":"FAIL","阅读理解·逐句跟练合并：原声播放/标准女声/慢速/跟读打分/隐藏翻译自测");
+    add("逐模块入口一致性",(typeof openWrite==="function"&&drillHTML.toString().indexOf("data-drill-write")>=0&&matchHTML.toString().indexOf("data-final-surprise")>=0)?"PASS":"FAIL","目录存档展开/40音默写/单词语法句子整页教学/巩固手写门禁/消消乐终点惊喜/兴趣三入口/复习上下下一张");
     var wjOk=false,wjDetail="";
     try{
       var vseg=[[50,18,50,82]];
@@ -5039,41 +5097,110 @@ function runSelfCheck(){
       wjOk=j1.ok&&!j2.ok&&!j3.ok&&openWrite.toString().indexOf("判断对错")>=0;
       wjDetail="竖线判ㅣ对("+j1.score.toFixed(2)+")、判ㅡ错、空着判错；所有手写第二遍逐字判断，错字红字对照+提示像哪个字，可重写或自认写对继续";
     }catch(e){wjDetail=String(e&&e.message||e);}
-    add("手写第二遍判断对错",wjOk,wjDetail);
+    add("手写第二遍判断对错",wjOk?"PASS":"FAIL",wjDetail);
     var badClip=0;CLIPS.forEach(function(c){if(!c.video||!c.video.bvid||!c.lines||c.lines.length<4||!c.grammar||!c.scene||!(CLIP_WORDS[c.key]||(c.words&&c.words.length)))badClip++;});
-    add("片段完整性",badClip===0,"共"+CLIPS.length+"段 缺视频/台词/语法/重点/单词 "+badClip+"段");
+    add("片段完整性",badClip===0?"PASS":"FAIL","共"+CLIPS.length+"段 缺视频/台词/语法/重点/单词 "+badClip+"段");
     var pool=exClipPool(),fit=pool.filter(function(x){return /健身|暴汗|瘦身|减肥|歌词/.test((x.clip.video.label||"")+(x.clip.title||""));}).length;
     var variety=pool.filter(function(x){return x.rank===0;}).length;
     var wordCards=CARDS.filter(function(c){return c.stage==="words";});
     var sample=wordCards.slice(0,240),withVid=0,popOk=false;
     sample.forEach(function(c){var h=exClip(c);if(h){withVid++;if(!popOk&&popHTML(c,"自检","").indexOf("看例句片段")>=0)popOk=true;}});
-    add("例句片段清健身",fit===0&&popOk,"例句池"+pool.length+"句 健身/歌词"+fit+"句 综艺优先"+variety+"句 单词抽样"+sample.length+"张有片段"+withVid+"张 答对弹窗含视频按钮"+(popOk?"是":"否"));
-    add("单词发音校准",!!(TOKAUDIO&&TOKAUDIO["이름"]),"이름 标准录音索引 "+(TOKAUDIO&&TOKAUDIO["이름"])+" 点词优先标准女声不播歌词");
-    var krCases={"같이":"가치","굳이":"구지","학교":"학꾜","학년":"항년","읽어":"일거","값이":"갑씨","신라":"실라","색연필":"생년필","맛있다":"마딛따","놓고":"노코","앉다":"안따","희망":"히망","대통령":"대통녕","꽃잎":"꼰닙","십만":"심만","협력":"혐녁","설날":"설랄","밟다":"밥따","맑고":"말꼬","부엌":"부억"};
+    add("例句片段清健身",(fit===0&&popOk)?"PASS":"FAIL","例句池"+pool.length+"句 健身/歌词"+fit+"句 综艺优先"+variety+"句 单词抽样"+sample.length+"张有片段"+withVid+"张 答对弹窗含视频按钮"+(popOk?"是":"否"));
+    add("单词发音校准",(TOKAUDIO&&TOKAUDIO["이름"])?"PASS":"FAIL","이름 标准录音索引 "+(TOKAUDIO&&TOKAUDIO["이름"])+" 点词优先标准女声不播歌词");
+
+    /* --- 词典数据质量：空值/错位/重复/字段误写 --- */
+    var dqBad=[],idSeen={},dupId=0,pairSeen={},dupPair=0,promptMeanings={};
+    CARDS.forEach(function(c){
+      if(idSeen[c.id])dupId++;idSeen[c.id]=1;
+      if(!c.id||!c.prompt||!c.audioText)dqBad.push((c.id||"?")+":缺id/词条/读音文本");
+      if(c.opts&&typeof c.ans==="number"&&(c.ans<0||c.ans>=c.opts.length))dqBad.push(c.id+":答案下标越界");
+      if(c.opts&&new Set(c.opts).size!==c.opts.length)dqBad.push(c.id+":选项重复");
+    });
+    wordCards.forEach(function(c){
+      if(!c.meaning)dqBad.push(c.id+":释义为空");
+      if(c.meaning&&/[가-힣]/.test(c.meaning))dqBad.push(c.id+":释义字段混入韩文");
+      if(c.opts&&c.meaning&&c.opts[c.ans]!==c.meaning)dqBad.push(c.id+":正确选项与释义不一致(疑似错位)");
+      if(c.prompt!==c.audioText)dqBad.push(c.id+":词条与读音文本不一致");
+      var pk=c.prompt+"|"+c.meaning;
+      if(pairSeen[pk])dupPair++;pairSeen[pk]=1;
+      (promptMeanings[c.prompt]=promptMeanings[c.prompt]||{})[c.meaning]=1;
+    });
+    var multiMeaning=Object.keys(promptMeanings).filter(function(k){return Object.keys(promptMeanings[k]).length>1;}).length;
+    add("词典数据校验",(dqBad.length===0&&dupId===0)?"PASS":"FAIL","单词"+wordCards.length+"条 · 空值/错位/字段误写"+dqBad.length+"处"+(dqBad.length?"（"+dqBad.slice(0,5).join("；")+"）":"")+" · 重复id "+dupId+"个");
+    add("重复词条待审核","WARN","同词同义跨册复现"+dupPair+"条、同词多义"+multiMeaning+"个：可能是教材复现或多义词，未经人工确认不删除、不合并，待人工审核");
+
+    /* --- 发音规则测试：七种终声/连音/鼻音化/流音化/紧音化/ㅎ/ㅢ/复合词 --- */
+    var krCases={"부엌":"부억","밖":"박","옷":"옫","꽃":"꼳","낮":"낟","값":"갑","없다":"업따","읽다":"익따","앉다":"안따","넓다":"널따","먹어":"머거","한국어":"한구거","읽어":"일거","앉아":"안자","값이":"갑씨","없어":"업써","같이":"가치","굳이":"구지","해돋이":"해도지","닫히다":"다치다","학교":"학꾜","학년":"항년","십만":"심만","협력":"혐녁","학력":"항녁","음료":"음뇨","대통령":"대통녕","신라":"실라","설날":"설랄","연락":"열락","놓고":"노코","좋고":"조코","많고":"만코","놓는":"논는","좋아":"조아","많아":"마나","싫어":"시러","축하":"추카","입학":"이팍","앉히다":"안치다","넓히다":"널피다","희망":"히망","의사":"의사","회의":"회의","맛있다":"마딛따","맛있어요":"마딛써요","맛없다":"마덥따","꽃잎":"꼰닙","색연필":"생년필","한여름":"한녀름","서울역":"서울력","담요":"담뇨","부엌일":"부엉닐","집일":"짐닐","한라산":"할라산","십육":"심뉵","육월":"유궐","맑고":"말꼬","밟다":"밥따","읽고":"일꼬","젊다":"점따","감사합니다":"감사함니다","입니다":"임니다","학생":"학쌩","역사":"역싸","겉옷":"거돋","속옷":"소곧","값어치":"가버치","깻잎":"깬닙","햇빛":"핻삗"};
     var krBad=Object.keys(krCases).filter(function(k){return krPronounce(k,true)!==krCases[k];});
+    var krSentBad=(krPronounce("나의 책")!=="나에 책"||krPronounce("학교에 가요")!=="학꾜에 가요")?1:0;
     var krWordN=wordCards.filter(function(c){return krPronounce(c.audioText,true);}).length;
-    add("krdict发音标注",krBad.length===0&&krWordN===wordCards.length,"按한국어기초사전[발음]标准转写 "+krWordN+"/"+wordCards.length+"个单词 · 规则自测"+(Object.keys(krCases).length-krBad.length)+"/"+Object.keys(krCases).length+(krBad.length?" 错:"+krBad.join(","):"")+" · 같이[가치] 학교[학꾜] 학년[항년] · 罗马字与缺录音朗读都照转写音");
+    add("发音规则测试",(krBad.length===0&&krSentBad===0)?"PASS":"FAIL","标准用例"+(Object.keys(krCases).length-krBad.length)+"/"+Object.keys(krCases).length+"通过（七种终声/连音/颚化/鼻音化/流音化/紧音化/ㅎ音变/ㅢ/ㄴ添入/复合词）"+(krBad.length?" 错:"+krBad.map(function(k){return k+"→"+krPronounce(k,true)+"≠"+krCases[k];}).join(","):"")+" · 句子读音(助词의[에])"+(krSentBad?"错":"对")+" · 单词标注覆盖"+krWordN+"/"+wordCards.length);
+    add("长音标注","WARN","转写未标长音[ː]（如 눈[눈ː]雪/眼），韩文字母转写本身不区分，待人工审核是否另加标注，不编造");
+
+    /* --- 语法识别测试：50+ 人工核验句，含误报陷阱与多语法点 --- */
+    var grTests=[
+      ["밥을 먹고 싶어요.","-고 싶어요"],["물을 마셔 주세요.","-아/어 주세요"],["여기 앉아도 돼요?","-아/어도 돼요"],
+      ["숙제를 해야 돼요.","-아/어야"],["늦지 마세요.","-지 마세요"],["한번 먹어 보세요.","-아/어 보세요"],
+      ["제가 할게요.","-(으)ㄹ게요"],["내일 비가 오겠습니다.","-겠습니다"],["배가 고파서 밥을 먹었어요.","-아/어서"],
+      ["같이 갈까요?","-(으)ㄹ까요"],["맛있네요!","-네요"],["그렇군요.","-군요"],["피곤하거든요.","-거든요"],
+      ["지금 공부하고 있어요.","-고 있어요"],["문이 열려 있어요.","-아/어 있어요"],["다 먹어 버렸어요.","-아/어 버리다"],
+      ["한국어를 할 수 있어요.","수 있어요"],["수영을 할 수 없어요.","수 없어요"],["밥 먹기 전에 손을 씻어요.","-기 전에"],
+      ["학교에 간 후에 집에 가요.","후에"],["비 때문에 못 가요.","-때문에"],["집에 갈 때 전화해요.","-(으)ㄹ 때"],
+      ["내일 학교에 갈 거예요.","-(으)ㄹ 거예요"],["도와 드릴까요?","-아/어 드리다"],["여기 앉으세요.","-(으)세요"],
+      ["저는 학생이에요.","-입니다/이에요"],["친구보다 키가 커요.","-보다"],["고양이처럼 귀여워요.","-처럼"],
+      ["내일까지 끝내요.","-까지"],["밥을 먹지 않고 잤어요.","-지 않고"],["저를 도와줘.","-아/어 줘"],
+      ["너뿐이야.","-뿐이다"],["한국어를 배우는 게 재미있어요.","-는 게"],["학교에 가려고 일찍 일어났어요.","-(으)려고"],
+      ["배가 고프니까 밥을 먹어요.","-(으)니까"],["비가 오는데 우산이 없어요.","-는데"],["어제 영화를 봤어.","-았/었-"],
+      ["같이 가자.","-자"],["지금 가.","반말"],["밥을 먹으면서 음악을 들어요.","-(으)면서"],
+      ["서울을 향해 출발해요.","향해"],["커피 대신 차를 마셔요.","-대신"],["먹던 음식을 버렸어요.","-던"],
+      ["사러 가요.","-(으)러"],["비가 와도 갈 거예요.","-아/어도"],["지금 가는 거야.","는 거야"],
+      ["던전 게임이 재미있어요.",null],["러시안 룰렛을 해요.",null],["보다 더 좋은 책이에요.","-입니다/이에요"],
+      ["까지는 아니에요.",null],["처럼은 아니에요.",null],["대신은 없어요.",null],["향해는 방향이에요.","-입니다/이에요"],
+      ["안녕하세요.",null],["맛있어요.",null],["학교에 가요.",null]
+    ];
+    var grBad=grTests.filter(function(t){
+      var notes=grammarNotes(t[0]);
+      if(t[1]===null)return notes.length>0;
+      return !notes.some(function(n){return n.indexOf(t[1])>=0;});
+    });
+    var dupNote=(grammarNotes("늦지 마세요.").length!==1||grammarNotes("밥을 먹고 싶어요.").length!==1)?1:0;
+    add("语法识别测试",(grBad.length===0&&dupNote===0)?"PASS":"FAIL","人工核验"+(grTests.length-grBad.length)+"/"+grTests.length+"句通过（正确识别/字串陷阱误报/多语法点）"+(grBad.length?" 错:"+grBad.map(function(t){return t[0];}).join("；"):"")+" · 同一语法不重复报告"+(dupNote?"（仍有重复）":""));
+
+    /* --- 跟读文本匹配度测试 --- */
+    var scOk=scoreReading("학교에 가요","학교에 가요")===100
+      &&scoreReading("학교에 가요.","학교에 가요")===100
+      &&scoreReading("학교에 가요","")===null
+      &&scoreReading("","학교")===null
+      &&scoreReading("학교에 가요","밥을 먹어요")<50
+      &&scoreReading("가 가 가","가")<60
+      &&scoreReading("학교에 가요","학교에 가요 학교에 가요")<100
+      &&editDist("","")===0&&editDist("가","")===1;
+    add("跟读匹配度测试",scOk?"PASS":"FAIL","完全一致100/标点差异不扣分/空文本不计分(null)/完全错误低分/重复词不虚高 · 显示为「跟读文本匹配度」，不是发音准确度");
+    var SRok=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+    add("语音识别环境",SRok?"PASS":"SKIP",SRok?"本浏览器有语音识别；权限拒绝/无声/中断时不计分，旧任务回调丢弃":"本浏览器无语音识别，无法在此环境测试跟读");
+
+    /* --- 音频资源：索引完整性 + 覆盖率（实际加载需用户点击触发） --- */
+    var shardBad=0;Object.keys(NEWIDX).forEach(function(k){var n=NEWIDX[k];if(!(typeof n==="number"&&n>=1&&Math.floor(n)===n))shardBad++;});
     var stdCover=0,stdTotal=0;
     CARDS.forEach(function(c){stdTotal++;if(c.audio||stdAudKey(c.audioText)||textAudioFile(c.audioText))stdCover++;});
     var clipCover=0,clipTotal=0;
     CLIPS.forEach(function(x){x.lines.forEach(function(l){clipTotal++;if(stdAudKey(l[1])||textAudioFile(l[1]))clipCover++;});});
-    add("所有发音标准女声",stdCover===stdTotal&&clipCover===clipTotal,"卡片读音预录 "+stdCover+"/"+stdTotal+" · 动画韩剧台词预录 "+clipCover+"/"+clipTotal+" · 歌词整句逐词先播预录，缺录音才手机韩语女声，不播僵硬旧预录/未知性别声音");
-    add("视频韩语字幕",pool.length>=1500,"例句视频池 "+pool.length+"句(中韩双语/韩英字幕+综艺韩语字幕+韩剧动画原片短片段，配不上再用歌词片段兜底) · 高清播放弹幕关 · 视频下大字台词条");
+    add("音频索引完整性",shardBad===0?"PASS":"FAIL","预录索引"+Object.keys(NEWIDX).length+"条 · 分片号越界"+shardBad+"条 · 卡片预录覆盖"+stdCover+"/"+stdTotal+" · 片段台词覆盖"+clipCover+"/"+clipTotal);
+    add("音频实际加载","SKIP","分片按需加载，点读音时才拉取；自检不主动下载全部音频，避免耗流量");
+    add("视频韩语字幕",pool.length>0?"PASS":"FAIL","例句视频池 "+pool.length+"句 · 高清播放弹幕关 · 视频下大字台词条");
     var voiceOk=false,voiceName="无";
-    if("speechSynthesis" in window){var v=pickVoice();voiceOk=!!v;voiceName=v?v.name:"这台设备没找到韩语女声，全部发音先播标准女声预录，缺录音宁可不出声也不播机器人/男声";}
-    add("标准女声",voiceOk||(stdCover===stdTotal&&clipCover===clipTotal),voiceName);
+    if("speechSynthesis" in window){var v=pickVoice();voiceOk=!!v;voiceName=v?v.name:"这台设备没找到韩语女声，缺预录时宁可不出声也不播机器人/男声";}
+    add("标准女声",voiceOk?"PASS":"SKIP",voiceName);
     var lyricOk=typeof speakLyric==="function"&&cleanLyricSpeech("(To you) 운명의 화살")==="To you 운명의 화살";
-    add("歌词女声",lyricOk,"歌词整句/逐词/慢速先播标准女声预录，缺录音才手机韩语女声，逐词0.85慢读");
-    add("四十音不自动播",Object.keys(SOUND_VIDEO_START).length===40&&Object.keys(SOUND_VIDEO_PAGES).length===40&&goDeck.toString().indexOf('deck.stage!=="intro"')>=0,"养乐多40音各自集数+秒数 · 点下一张/答完不自动播读音，点听发音才播 · 养乐多/延世大视频autoplay=0点播放才播");
-    add("单词放慢",rateForText("이름",1)===0.85&&rateForText("너와 함께한 시간 모두 눈부셨다.",1)===1,"单词0.85倍，整句原速，40音不拖长");
-    add("音频互斥",typeof beginAudio==="function"&&typeof stopAllAudio==="function"&&typeof audioBusy==="function","预录/女声/背景乐/视频/跟读录音统一仲裁，异步过期丢弃");
-    add("预录音频索引",typeof NEWIDX!=="undefined"&&Object.keys(NEWIDX).length>0,
-      "标准女声预录 NEWIDX "+(typeof NEWIDX!=="undefined"?Object.keys(NEWIDX).length:0)+"条 · 僵硬旧歌预录已停用");
+    add("歌词女声",lyricOk?"PASS":"FAIL","歌词整句/逐词/慢速先播标准女声预录，缺录音才手机韩语女声，逐词0.85慢读");
+    add("四十音不自动播",(Object.keys(SOUND_VIDEO_START).length===40&&Object.keys(SOUND_VIDEO_PAGES).length===40&&goDeck.toString().indexOf('deck.stage!=="intro"')>=0)?"PASS":"FAIL","养乐多40音各自集数+秒数 · 点下一张/答完不自动播读音，点听发音才播");
+    add("单词放慢",(rateForText("이름",1)===0.85&&rateForText("너와 함께한 시간 모두 눈부셨다.",1)===1)?"PASS":"FAIL","单词0.85倍，整句原速，40音不拖长");
+    add("音频互斥",(typeof beginAudio==="function"&&typeof stopAllAudio==="function"&&typeof audioBusy==="function")?"PASS":"FAIL","预录/女声/背景乐/视频/跟读录音统一仲裁，异步过期丢弃");
     var fontOk=true,fontDetail="浏览器不支持字体检测";
     if(document.fonts&&document.fonts.check){fontOk=document.fonts.check('16px "Noto Sans KR"')||document.fonts.check('16px "Noto Sans SC"');fontDetail="Noto Sans KR/SC "+(fontOk?"已加载":"未确认加载，用系统字体兜底");}
-    add("字体",fontOk,fontDetail);
+    add("字体",fontOk?"PASS":"WARN",fontDetail);
     var overflow=document.documentElement.scrollWidth>window.innerWidth+1;
-    add("横向溢出",!overflow,"页面宽"+document.documentElement.scrollWidth+" 屏幕宽"+window.innerWidth);
+    add("横向溢出",overflow?"FAIL":"PASS","页面宽"+document.documentElement.scrollWidth+" 屏幕宽"+window.innerWidth);
     var bc=document.querySelector(".bigcard"),tz=document.querySelector(".thumbzone"),overlap=false,od="当前页无刷卡区";
     if(bc&&tz){var a=bc.getBoundingClientRect(),b=tz.getBoundingClientRect();overlap=!(a.bottom<=b.top||b.bottom<=a.top||a.right<=b.left||b.right<=a.left);od=overlap?"选项区盖住卡片":"选项区不盖卡片";}
     var zOk=true,zDetail="";
@@ -5087,18 +5214,48 @@ function runSelfCheck(){
       });
       zDetail+="导航 z"+tabZ+" 音乐条 z60";
     }catch(e){zOk=false;zDetail=String(e&&e.message||e);}
-    add("遮盖检查",!overlap&&zOk,od+"；弹层层级 "+zDetail);
+    add("遮盖检查",(!overlap&&zOk)?"PASS":"FAIL",od+"；弹层层级 "+zDetail);
     var bgm=document.getElementById("bgmbar"),tabbar=document.querySelector(".tabs");
-    add("音乐条/底部栏",!!tabbar&&!!document.getElementById("bgmpeek"),(bgm?"音乐按钮TWS样子顶部药丸可收起 ":"无音乐条 ")+(tabbar?"底部栏存在":"底部栏缺失"));
+    add("音乐条/底部栏",(tabbar&&document.getElementById("bgmpeek"))?"PASS":"FAIL",(bgm?"音乐按钮顶部药丸可收起 ":"无音乐条 ")+(tabbar?"底部栏存在":"底部栏缺失"));
+
+    /* --- 学习记录读写与迁移兼容（不清空、不覆盖用户数据） --- */
+    var migOk=false,migDetail="";
+    try{
+      var oldId=Object.keys(OLD_ID_MAP)[0];
+      var fake={cards:{},pos:{deck:oldId}};
+      fake.cards[oldId]={seen:3,streak:2,lapses:1,last:100,next:200};
+      migrateStore(fake);
+      migOk=!fake.cards[oldId]&&fake.cards[OLD_ID_MAP[oldId]]&&fake.cards[OLD_ID_MAP[oldId]].seen===3&&fake.pos.deck===OLD_ID_MAP[oldId];
+      migDetail="旧id "+oldId+"→"+OLD_ID_MAP[oldId]+" 进度保留迁移"+(migOk?"正常":"异常");
+    }catch(e){migDetail=String(e&&e.message||e);}
+    add("数据迁移兼容",migOk?"PASS":"FAIL",migDetail+" · 迁移只合并最大值，不清空localStorage");
+    var rwStatus="SKIP",rwDetail="当前环境无法读写localStorage";
+    try{
+      var probeKey=KEY+"-selfcheck-probe";
+      localStorage.setItem(probeKey,"1");
+      rwStatus=localStorage.getItem(probeKey)==="1"?"PASS":"FAIL";
+      localStorage.removeItem(probeKey);
+      rwDetail="临时探针key读写正常并已移除，用户存档未动";
+    }catch(e){rwDetail="localStorage不可用："+String(e&&e.message||e);}
+    add("学习记录读写",rwStatus,rwDetail);
     var keyOk=false;try{keyOk=!!localStorage.getItem(KEY);}catch(e){}
-    add("进度存档",true,"进度key "+KEY+(keyOk?" 已有存档":" 暂无存档(新用户正常)")+" 上次模块 "+(store.lastView||"home"));
-    add("页面错误",window.__pageErrors.length===0,window.__pageErrors.length?window.__pageErrors.slice(0,3).join("；"):"无报错");
-    add("基础板块",!!(document.querySelector(".modlist")||document.querySelector(".deckwrap")||document.querySelector(".tabs")),"目录/刷卡/底部栏至少一项正常渲染");
-  }catch(e){add("自检本身",false,String(e&&e.message||e));}
-  var pass=rows.filter(function(r){return r.ok;}).length;
-  return '<p class="savenote"><b>自检结果：'+pass+"/"+rows.length+' 通过</b></p>'
-    +rows.map(function(r){return '<p class="savenote">'+(r.ok?"✅":"⚠️")+" <b>"+esc(r.name)+"</b> "+esc(r.detail)+"</p>";}).join("");
+    add("进度存档","PASS","进度key "+KEY+(keyOk?" 已有存档":" 暂无存档(新用户正常)")+" 上次模块 "+(store.lastView||"home"));
+
+    /* --- 项目独立性：品牌/key 不串站 --- */
+    var brandOk=KEY.indexOf("jeiki")>=0&&document.title.indexOf("제이키")>=0;
+    var riizeN=wordCards.filter(function(c){return c.kpop&&c.kpop.artist==="RIIZE";}).length;
+    add("项目独立性",brandOk?"PASS":"FAIL","标题「"+document.title+"」· 进度key "+KEY+"（제이키独立，不与其它站共用）");
+    if(riizeN)add("例句品牌残留","WARN","单词例句里有"+riizeN+"条RIIZE歌词例句（ENHYPEN版是否保留待人工审核，未擅自删除学习内容）");
+    add("页面错误",window.__pageErrors.length===0?"PASS":"FAIL",window.__pageErrors.length?window.__pageErrors.slice(0,3).join("；"):"无报错");
+    add("基础板块",(document.querySelector(".modlist")||document.querySelector(".deckwrap")||document.querySelector(".tabs"))?"PASS":"FAIL","目录/刷卡/底部栏至少一项正常渲染");
+  }catch(e){add("自检本身","FAIL",String(e&&e.message||e));}
+  var counts={PASS:0,FAIL:0,WARN:0,SKIP:0};
+  rows.forEach(function(r){counts[r.status]=(counts[r.status]||0)+1;});
+  var icon={PASS:"✅ PASS",FAIL:"❌ FAIL",WARN:"⚠️ WARN",SKIP:"⏭️ SKIP"};
+  return '<p class="savenote"><b>自检结果：PASS '+counts.PASS+" · FAIL "+counts.FAIL+" · WARN "+counts.WARN+" · SKIP "+counts.SKIP+"</b></p>"
+    +rows.map(function(r){return '<p class="savenote">'+icon[r.status]+" <b>"+esc(r.name)+"</b> "+esc(r.detail)+"</p>";}).join("");
 }
+
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-selfcheck]");
   if(!b)return;
