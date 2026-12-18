@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- jeiki build 2026-12-18l: 推链接(把18j养乐多/延世大四十音逐音对齐+18k四十音不自动播+krdict[발음]标准发音标注一起推chang77tonbin/jeiki-korean main,线上jeiki-korean.pages.dev更新到此版,进度key jeiki-korean-v1不变); jeiki build 2026-12-18k: 四十音不自动播+四十音点下一张/答完都不自动播读音(只点听发音才播,视频仍autoplay=0点播放才播,自检加四十音不自动播项,进度key不变); jeiki build 2026-12-18j: 养乐多四十音逐音对齐(抽帧核对每集光标/幻灯片,修正ㅗㅣㅐㅔㅖㅙㅚㅞㅟ等跳转秒数,ㅇ改回发音03期28:00)+延世大逐音对音(40音各自集数+秒数,ㄴㄹㅁㅇ无归属篇/ㅎ送气音篇/ㅙㅞW行元音篇,不再只跳整集)+四十音视频不自动播(养乐多/延世大/答题卡内视频autoplay=0,点播放才播); jeiki build 2026-12-18i: 手写第二遍判断对错(所有手写入口:章节巩固/40音默写两遍的第2遍+普通手写隐藏描红后的第二遍,逐字与标准字形比对并和一字之差的近形字比较防사/자这类混淆,逐格✓✗标记+错字红字对照+提示写得像哪个字,全对点完成/不对重写这一遍/识别判错可自认写对继续,判断后改笔迹需重新判断,自检加手写判断项) ; jeiki build 2026-12-18h: 所有发音标准女声核对(整句/单词/例句/敬语半语/韩剧动画台词/歌词整句逐词慢速/连播统一优先标准女声预录,停用song91僵硬预录,手机朗读只许韩语女声找不到就不播,中文释义句朗读清洗,缺录音补aud24起新分片)+视频扩充清晰韩语字幕(例句池扩到中韩双语/韩英字幕片段+综艺韩语字幕片段,词干匹配,视频下大字韩语字幕条,高清+关弹幕) ; jeiki build 2026-12-18g: 音乐按钮改TWS版样子(顶部右上角深色药丸🎵播放音乐+收起,收起只留🎵小圆钮,Shout Out不变) ; jeiki build 2026-12-18f: 韩剧句子标准女声改Chang版预录(aud21/22韩剧321句全覆盖+aud23动画已有预录,标准女声/慢速/连播走预录不走机器人,按需加载分片) ; jeiki build 2026-12-18e: 逐模块跟Chang版同步(韩剧改Chang版30段5部剧x6段321句+动画改啵乐乐30段553句,阅读理解逐句跟练合并五按钮原声播放/标准女声/慢速/跟读打分/隐藏翻译+数字跳段+原声标准慢速三连播;章节巩固手写两遍写完才能评分;复习下一张上下都有;消消乐终点惊喜入口;存档展开;答对弹窗按钮置顶;补Chang版4张单词卡;ㅇ养乐多页码修正;进度key不变) ; jeiki build 2026-12-18d: 歌词整句/逐词/慢速改用韩剧跟读同一手机韩语女声(pickVoice/整句.95/慢速.62,逐词.85,歌词文本清洗括号连字符校准,不再播song91/aud16-19僵硬预录)+单词读音放慢.85(40音不拖长)+按钮延迟(歌词不再预热/预载song91分片,预热限流,更多按钮抬手即触发,hover去重)+全页音频互斥(预录/女声朗读/背景乐/视频/跟读录音统一仲裁,异步加载epoch防串播,BGM恢复前查忙,切页停声); jeiki build 2026-12-18c: 遮挡修复(所有弹层抬到导航/音乐条之上+谐音/手写/例句弹窗按钮行吸底不被底栏盖)+单词视频恢复(答对弹窗补回例句片段,清健身时误关); jeiki build 2026-12-18b: 韩剧30部不同剧每部一段名场面+动画补到30段+例句优先综艺片段清健身歌词视频+单词点词优先标准女声录音校准+答错整页教学下一张可点可滑+自检程序(读音字体遮盖段数bug清单)+遮盖修复; jeiki build 2026-12-18: 韩语模块按Chang版同步(40音·音变一屏连学/答完自动下一个音/每5个和元音节点默写/谐音+延世在上学这一张+养乐多在下+跟读打分/例句敬语半语点整句听)+闪退回主页修(记住上次模块重载回原地/渲染出错留在原页不跳目录)+兴趣练习三入口小字去掉; jeiki build 2026-12-17n: 句子读音补齐(台词/全曲歌词/重点表达/句子语法整句1466句预录aud16-20,点句不再靠手机朗读)+9首歌原唱视频补齐(BV逐个核对标题)+例句片段含句含词优先配韩剧片段+40音保持原页延世大在养乐多上面/点卡跳下一个不滑动/每5个和元音节点默写/删独立一览块+底部选项sticky修遮挡+装饰气泡修大圆圈; jeiki build 2026-12-17m: 整句跟读预加载预解码按下即播(song91预载/整句优先预热/已解码同步播/修空缓存) + 17l: 点击延迟优化(按下即反馈/抬手即触发/缓存索引/延后存档/去毛玻璃重绘/预热限流/歌词行局部更新) + 动画韩剧对不上台词的视频全撤(情景对话不配无关视频,例句片段同撤) + 删一分钟自动停提示与三小框; jeiki build 2026-12-17k: 全曲歌词逐句点开讲单词语法+按钮压缩+Shout Out背景音改bgm-shoutout.js按需加载(线上根目录); drama clips 27->30 (도깨비x2+김비서, BV1VA411Y7dn p24/30/35) + longest-key clip match; link icon = jeiki head (assets/icon-jeiki-*.png served by Pages Function, binary cannot push via GitHub connector); progress key unchanged -->
+<!-- jeiki build 2026-12-18m: 补单词视频(例句片段池并入韩剧/动画原片短片段1314→1537句+词形变体匹配与另外两版同步+歌词片段兜底,单词卡有视频957→1229/3085,语法301→366/579,场景178→190/325,进度key jeiki-korean-v1不变); jeiki build 2026-12-18l: 推链接(把18j养乐多/延世大四十音逐音对齐+18k四十音不自动播+krdict[발음]标准发音标注一起推chang77tonbin/jeiki-korean main,线上jeiki-korean.pages.dev更新到此版,进度key jeiki-korean-v1不变); jeiki build 2026-12-18k: 四十音不自动播+四十音点下一张/答完都不自动播读音(只点听发音才播,视频仍autoplay=0点播放才播,自检加四十音不自动播项,进度key不变); jeiki build 2026-12-18j: 养乐多四十音逐音对齐(抽帧核对每集光标/幻灯片,修正ㅗㅣㅐㅔㅖㅙㅚㅞㅟ等跳转秒数,ㅇ改回发音03期28:00)+延世大逐音对音(40音各自集数+秒数,ㄴㄹㅁㅇ无归属篇/ㅎ送气音篇/ㅙㅞW行元音篇,不再只跳整集)+四十音视频不自动播(养乐多/延世大/答题卡内视频autoplay=0,点播放才播); jeiki build 2026-12-18i: 手写第二遍判断对错(所有手写入口:章节巩固/40音默写两遍的第2遍+普通手写隐藏描红后的第二遍,逐字与标准字形比对并和一字之差的近形字比较防사/자这类混淆,逐格✓✗标记+错字红字对照+提示写得像哪个字,全对点完成/不对重写这一遍/识别判错可自认写对继续,判断后改笔迹需重新判断,自检加手写判断项) ; jeiki build 2026-12-18h: 所有发音标准女声核对(整句/单词/例句/敬语半语/韩剧动画台词/歌词整句逐词慢速/连播统一优先标准女声预录,停用song91僵硬预录,手机朗读只许韩语女声找不到就不播,中文释义句朗读清洗,缺录音补aud24起新分片)+视频扩充清晰韩语字幕(例句池扩到中韩双语/韩英字幕片段+综艺韩语字幕片段,词干匹配,视频下大字韩语字幕条,高清+关弹幕) ; jeiki build 2026-12-18g: 音乐按钮改TWS版样子(顶部右上角深色药丸🎵播放音乐+收起,收起只留🎵小圆钮,Shout Out不变) ; jeiki build 2026-12-18f: 韩剧句子标准女声改Chang版预录(aud21/22韩剧321句全覆盖+aud23动画已有预录,标准女声/慢速/连播走预录不走机器人,按需加载分片) ; jeiki build 2026-12-18e: 逐模块跟Chang版同步(韩剧改Chang版30段5部剧x6段321句+动画改啵乐乐30段553句,阅读理解逐句跟练合并五按钮原声播放/标准女声/慢速/跟读打分/隐藏翻译+数字跳段+原声标准慢速三连播;章节巩固手写两遍写完才能评分;复习下一张上下都有;消消乐终点惊喜入口;存档展开;答对弹窗按钮置顶;补Chang版4张单词卡;ㅇ养乐多页码修正;进度key不变) ; jeiki build 2026-12-18d: 歌词整句/逐词/慢速改用韩剧跟读同一手机韩语女声(pickVoice/整句.95/慢速.62,逐词.85,歌词文本清洗括号连字符校准,不再播song91/aud16-19僵硬预录)+单词读音放慢.85(40音不拖长)+按钮延迟(歌词不再预热/预载song91分片,预热限流,更多按钮抬手即触发,hover去重)+全页音频互斥(预录/女声朗读/背景乐/视频/跟读录音统一仲裁,异步加载epoch防串播,BGM恢复前查忙,切页停声); jeiki build 2026-12-18c: 遮挡修复(所有弹层抬到导航/音乐条之上+谐音/手写/例句弹窗按钮行吸底不被底栏盖)+单词视频恢复(答对弹窗补回例句片段,清健身时误关); jeiki build 2026-12-18b: 韩剧30部不同剧每部一段名场面+动画补到30段+例句优先综艺片段清健身歌词视频+单词点词优先标准女声录音校准+答错整页教学下一张可点可滑+自检程序(读音字体遮盖段数bug清单)+遮盖修复; jeiki build 2026-12-18: 韩语模块按Chang版同步(40音·音变一屏连学/答完自动下一个音/每5个和元音节点默写/谐音+延世在上学这一张+养乐多在下+跟读打分/例句敬语半语点整句听)+闪退回主页修(记住上次模块重载回原地/渲染出错留在原页不跳目录)+兴趣练习三入口小字去掉; jeiki build 2026-12-17n: 句子读音补齐(台词/全曲歌词/重点表达/句子语法整句1466句预录aud16-20,点句不再靠手机朗读)+9首歌原唱视频补齐(BV逐个核对标题)+例句片段含句含词优先配韩剧片段+40音保持原页延世大在养乐多上面/点卡跳下一个不滑动/每5个和元音节点默写/删独立一览块+底部选项sticky修遮挡+装饰气泡修大圆圈; jeiki build 2026-12-17m: 整句跟读预加载预解码按下即播(song91预载/整句优先预热/已解码同步播/修空缓存) + 17l: 点击延迟优化(按下即反馈/抬手即触发/缓存索引/延后存档/去毛玻璃重绘/预热限流/歌词行局部更新) + 动画韩剧对不上台词的视频全撤(情景对话不配无关视频,例句片段同撤) + 删一分钟自动停提示与三小框; jeiki build 2026-12-17k: 全曲歌词逐句点开讲单词语法+按钮压缩+Shout Out背景音改bgm-shoutout.js按需加载(线上根目录); drama clips 27->30 (도깨비x2+김비서, BV1VA411Y7dn p24/30/35) + longest-key clip match; link icon = jeiki head (assets/icon-jeiki-*.png served by Pages Function, binary cannot push via GitHub connector); progress key unchanged -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -3884,8 +3884,8 @@ function videoHTML(c,auto){
   if(auto)return '<div class="video"><iframe data-lazy-src="https://player.bilibili.com/player.html?bvid='+v.bvid+'&page='+(v.page||1)+'&high_quality=1&autoplay=0&danmaku=0&t='+v.start+'" allowfullscreen scrolling="no" frameborder="0" title="'+esc(v.label)+'"></iframe></div>';
   return '<div class="video"><button data-video="'+v.bvid+'" data-page="'+(v.page||1)+'" data-start="'+v.start+'">▶ '+esc(v.label)+'（卡里直接播）</button><div class="video-slot"></div></div>';
 }
-/* 例句片段：只借动画/韩剧/综艺讲解片段里与例句逐字一致的那一句，视频跳到该段。
-   对不上的例句不硬配；歌词只留在歌曲模块，不进例句。 */
+/* 例句片段：优先借综艺/韩剧/动画片段里有这个词（或与例句一致）的那一句，视频跳到该段；
+   都配不上时才用歌词片段兜底（与另外两版同步）。对不上的不硬配。 */
 var EXCLIP_CACHE={};
 function exToks(s){return String(s||"").split(/\s+/).map(function(x){return x.replace(/[\.\?\!。？！,，~…·\/]/g,"");}).filter(Boolean);}
 var EXCLIP_POOL=null;
@@ -3894,7 +3894,7 @@ function exClipPool(){
   if(EXCLIP_POOL)return EXCLIP_POOL;
   EXCLIP_POOL=[];
   CLIPS.forEach(function(x){
-    if(!x.video||!x.video.bvid||!/字幕|双语|韩英|中韩/.test(String(x.video.label||"")))return;/* 只用带韩语字幕的片段 */
+    if(!x.video||!x.video.bvid||!/字幕|双语|韩英|中韩|原片|这一段/.test(String(x.video.label||"")))return;/* 带韩语字幕的片段 + 与另外两版同步的韩剧/动画原片短片段（台词已逐句抄录对照）；只有中字的不要 */
     var lab=x.video.label+" "+(x.title||"");
     if(/健身|暴汗|瘦身|减肥|瑜伽|舞蹈教学|歌词|MV|舞台|直拍/.test(lab))return;/* 例句片段不用健身/歌词视频 */
     var rank=/TWICE|ITZY|DAY6|综艺/.test(lab)?0:(/Jadoo|Loopy|뽀로로|啵乐乐|타요|폴리|라바|브레드|티니핑|신비/.test(lab)?2:1);/* 例句优先综艺片段，其次韩剧，再动画 */
@@ -3910,6 +3910,108 @@ function exClipPool(){
   });}catch(e){}
   EXCLIP_POOL.sort(function(a,b){return a.rank-b.rank;});
   return EXCLIP_POOL;
+}
+function wordVariants(prompt){
+  /* 词形变体（与 Chang 版同步）：하다→词干/해/했、되다→돼、不规则(듣다→들어,춥다→추워,모르다→몰라…)、
+     多词短语取末词、斜杠多义都查。台词里出现任一变体+助词/词尾才算含这个词。 */
+  var IRR={"듣다":"들어","걷다":"걸어","묻다":"물어","싣다":"실어","돕다":"도와","곱다":"고와","춥다":"추워","덥다":"더워","어렵다":"어려워","쉽다":"쉬워","가깝다":"가까워","무겁다":"무거워","즐겁다":"즐거워","맵다":"매워","싱겁다":"싱거워","눕다":"누워","굽다":"구워","짓다":"지어","낫다":"나아","붓다":"부어","모르다":"몰라","부르다":"불러","자르다":"잘라","빠르다":"빨라","다르다":"달라","오르다":"올라","고르다":"골라","누르다":"눌러","흐르다":"흘러","마시다":"마셔","가르치다":"가르쳐","기다리다":"기다려","버리다":"버려","쓰다":"써","크다":"커","아프다":"아파","바쁘다":"바빠","슬프다":"슬퍼","예쁘다":"예뻐","기쁘다":"기뻐","나쁘다":"나빠","잠그다":"잠가","담그다":"담가","따르다":"따라","알다":"알아","살다":"살아","놀다":"놀아","만들다":"만들어","열다":"열어","닫다":"닫아","먹다":"먹어","읽다":"읽어","앉다":"앉아","웃다":"웃어","울다":"울어","자다":"자","가다":"가","오다":"와","보다":"봐","주다":"줘","사다":"사","타다":"타","서다":"서","두다":"둬","되다":"돼","하다":"해"};
+  var out=[];
+  String(prompt||"").split("/").forEach(function(part){
+    var base=part.trim();if(!base)return;
+    out.push(base);
+    var words=base.split(/\s+/);
+    if(words.length>1){out.push(words[words.length-1]);out.push(base.replace(/다$/,""));}
+    if(/하다$/.test(base)&&base.length>=3){out.push(base.slice(0,-2));out.push(base.slice(0,-2)+"해");out.push(base.slice(0,-2)+"했");}
+    if(/되다$/.test(base)&&base.length>=3){out.push(base.slice(0,-2));out.push(base.slice(0,-2)+"돼");}
+    if(/다$/.test(base)&&base.length>=2)out.push(base.slice(0,-1));
+    if(IRR[base])out.push(IRR[base]);
+    if(words.length>1&&IRR[words[words.length-1]])out.push(IRR[words[words.length-1]]);
+    /* 通用不规则变体，让台词里的活用形也能对上这个词 */
+    var HIRR={"그렇다":"그래","이렇다":"이래","저렇다":"저래","어떻다":"어때","빨갛다":"빨개","노랗다":"노래","파랗다":"파래","하얗다":"하얘","까맣다":"까매","푸다":"퍼"};
+    if(HIRR[base])out.push(HIRR[base]);
+    if(/다$/.test(base)&&base.length>=3){
+      var stem=base.slice(0,-1),last=stem.charCodeAt(stem.length-1)-0xAC00;
+      if(last>=0&&last<11172){
+        var ini=Math.floor(last/588),med=Math.floor((last%588)/28),fin=last%28;
+        var prevMed=stem.length>=2?Math.floor(((stem.charCodeAt(stem.length-2)-0xAC00)%588)/28):-1;
+        var bright=(prevMed===0||prevMed===8); /* ㅏ/ㅗ 阳性元音接 아/라 */
+        if(fin===17)out.push(stem.slice(0,-1)+String.fromCharCode(0xAC00+(ini*21+med)*28)+"워"); /* ㅂ不规则：아름답다→아름다워 */
+        if(med===18&&fin===0)out.push(stem.slice(0,-1)+String.fromCharCode(0xAC00+(ini*21+(bright?0:4))*28)); /* ㅡ脱落：아프다→아파 */
+        if(stem.slice(-1)==="르"&&stem.length>=2){
+          var pc=stem.charCodeAt(stem.length-2)-0xAC00;
+          if(pc>=0&&pc<11172&&pc%28===0)out.push(stem.slice(0,-2)+String.fromCharCode(0xAC00+pc+8)+(bright?"라":"러")); /* 르不规则：모르다→몰라 */
+        }
+      }
+    }
+  });
+  return out.map(function(v){return v.trim();}).filter(function(v,i){
+    return v.length>=1&&/[가-힣]$/.test(v)&&out.indexOf(v)===i;});
+}
+var WORD_BLACKLIST={"사랑":1,"오만":1,"말고":1,"적이":1,"달 동안":1};
+function wordLineRe(v){
+  return new RegExp("(^|[\\s\"“'(])"+v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(은|는|이|가|을|를|에|에서|도|만|와|과|랑|이랑|의|으로|로|부터|까지|처럼|보다|하고|입니다|이에요|예요|이야|이다|야|세요|니까|면|게요|한|할|하는|해서|하면|했|해요|합니다|고|지|잖아|거든|는데|면서|지만|거나|도록|게|기|히|네요|군요|죠|지요|래요|대요|잖아요|거든요|는데요|어요|아요|었어요|았어요|었어|았어|워요|워|해|했어요|했어|하지|하세요|합시다|십시오|주세요|줄게|줄래|볼래|볼게|싶어|싶어요|겠어|겠어요|을게|을래|은데|면서도|니까요)?([\\s.,!?…\"')]|$)");
+}
+function wordBlacklisted(line,v){
+  var toks=String(line).split(/\s+/);
+  for(var ti=0;ti<toks.length;ti++){var clean=toks[ti].replace(/[^가-힣]/g,"");
+    if(clean.indexOf(v)===0&&WORD_BLACKLIST[clean])return true;}
+  return false;
+}
+function wordLooseHit(line,v){
+  if(!v||v.length<2||v==="나라"||v==="사과"||v==="말"||v==="적"||v==="동안"||v==="오만")return false;
+  if(wordBlacklisted(line,v))return false;
+  var toks=String(line).split(/\s+/);
+  for(var i=0;i<toks.length;i++){
+    var clean=toks[i].replace(/[^가-힣]/g,"");
+    if(clean.length>v.length&&clean.indexOf(v)>=0)return true;
+  }
+  return false;
+}
+
+/* 歌词片段兜底（与另外两版同步）：综艺/韩剧/动画都没配上时，才用歌词里正好有这个词的那一句，
+   跳到原唱视频那一句；卡上自带的 kpop 歌词行优先，bvid 缺失时按歌名从 SONG_VIDEO/FULL15 补。 */
+var SONGCLIP_POOL=null;
+function songBvidFor(k){
+  if(!k)return "";
+  if(k.bvid)return k.bvid;
+  if(typeof SONG_VIDEO!=="undefined"&&SONG_VIDEO[k.song])return SONG_VIDEO[k.song][0];
+  if(typeof FULL15!=="undefined"){for(var i=0;i<FULL15.length;i++){if(FULL15[i][0]===k.song)return FULL15[i][1];}}
+  return "";
+}
+function songClipPool(){
+  if(SONGCLIP_POOL)return SONGCLIP_POOL;
+  SONGCLIP_POOL=[];var seen={};
+  CARDS.forEach(function(x){
+    var k=x.kpop;if(!k||!k.line)return;
+    var bvid=songBvidFor(k);if(!bvid)return;
+    var key=bvid+"|"+k.line;if(seen[key])return;seen[key]=1;
+    SONGCLIP_POOL.push({line:k.line,zh:k.zh||"",bvid:bvid,start:k.start||0,song:k.song||"",artist:k.artist||""});
+  });
+  return SONGCLIP_POOL;
+}
+function songClipHit(c){
+  if(!c||(c.stage!=="words"&&c.stage!=="scenes"&&c.stage!=="changes"))return null;
+  if(c.prompt==="사과"||c.prompt==="사과하다"||c.prompt==="하자")return null;
+  var k=c.kpop;
+  if(k&&k.line&&k.surface&&k.line.indexOf(k.surface)>=0){
+    var bv=songBvidFor(k);
+    if(bv)return {line:k.line,zh:k.zh||"",bvid:bv,start:k.start||0,song:k.song||"",artist:k.artist||"",mark:k.surface};
+  }
+  var pool=songClipPool(),vars=wordVariants(c.prompt||""),vi,pi;
+  for(vi=0;vi<vars.length;vi++){
+    var re=wordLineRe(vars[vi]);
+    for(pi=0;pi<pool.length;pi++){
+      if(re.test(pool[pi].line)&&!wordBlacklisted(pool[pi].line,vars[vi]))
+        return {line:pool[pi].line,zh:pool[pi].zh,bvid:pool[pi].bvid,start:pool[pi].start,song:pool[pi].song,artist:pool[pi].artist,mark:vars[vi]};
+    }
+  }
+  for(vi=0;vi<vars.length;vi++){
+    for(pi=0;pi<pool.length;pi++){
+      if(wordLooseHit(pool[pi].line,vars[vi]))
+        return {line:pool[pi].line,zh:pool[pi].zh,bvid:pool[pi].bvid,start:pool[pi].start,song:pool[pi].song,artist:pool[pi].artist,mark:vars[vi]};
+    }
+  }
+  return null;
 }
 function exClip(c){
   if(!c||c.stage==="sounds")return null;
@@ -3928,6 +4030,20 @@ function exClip(c){
     p=find(function(x){return exToks(x.line).some(function(t){return t.indexOf(stem)===0;});});
     if(p)hit={clip:p.clip,line:p.line,zh:p.zh,kind:"word",word:c.prompt};
   }
+  if(!hit&&c.prompt&&c.prompt!=="사과"&&c.prompt!=="사과하다"&&c.prompt!=="하자"){
+    /* 词形变体匹配（与另外两版同步）：하다→해/했、不规则活用等，台词里出现变体+助词/词尾才算有这个词 */
+    var vars=wordVariants(c.prompt),vhit=null;
+    for(var vi=0;vi<vars.length&&!vhit;vi++){
+      var vre=wordLineRe(vars[vi]),vv=vars[vi];
+      vhit=find(function(x){return vre.test(x.line)&&!wordBlacklisted(x.line,vv)&&!(vv==="나라"&&x.line.indexOf("나라고")>=0);});
+      if(vhit)hit={clip:vhit.clip,line:vhit.line,zh:vhit.zh,kind:"word",word:c.prompt};
+    }
+    for(var vj=0;vj<vars.length&&!hit;vj++){
+      var vl=vars[vj];
+      vhit=find(function(x){return wordLooseHit(x.line,vl);});
+      if(vhit)hit={clip:vhit.clip,line:vhit.line,zh:vhit.zh,kind:"word",word:c.prompt};
+    }
+  }
   if(!hit){
     var toks=String(c.exKo||c.polite||"").split(/\s+/).map(function(t){return exToks(t).join("");}).filter(function(t){return t.length>=3;});
     toks.sort(function(a,b){return b.length-a.length;});
@@ -3937,16 +4053,20 @@ function exClip(c){
       if(p)hit={clip:p.clip,line:p.line,zh:p.zh,kind:"tok",word:tk};
     }
   }
+  if(!hit){
+    var sh=songClipHit(c);
+    if(sh)hit={clip:{video:{bvid:sh.bvid,page:1,start:sh.start,end:sh.start+15,label:"🎤 歌词片段 · "+(sh.artist?sh.artist+" ":"")+"《"+sh.song+"》"}},line:sh.line,zh:sh.zh,kind:"song",word:sh.mark};
+  }
   if(c.id)EXCLIP_CACHE[c.id]=hit;
   return hit;
 }
 function exClipHTML(c,auto,noVideo){
   var hit=exClip(c);if(!hit||noVideo)return "";
   var v=hit.clip.video;
-  var why=hit.kind==="exact"?"例句和片段台词一致":(hit.kind==="word"?"片段台词里有这个词「"+esc(hit.word)+"」":"片段台词里有例句里的词「"+esc(hit.word)+"」");
-  return '<div class="exclip"><div class="exclipt">🎬 例句片段 · '+esc(v.label)+'（'+why+'）</div>'
-  +'<div class="kosub">'+esc(hit.line)+'<small>'+esc(hit.zh)+' · 视频 '+fmtClipT(v.start)+'–'+fmtClipT(v.end)+' 这一段 · 高清播放、弹幕已关，韩语字幕看清再跟读</small></div>'
-  +'<button data-video="'+v.bvid+'" data-page="'+(v.page||1)+'" data-start="'+(v.start||0)+'">▶ 看例句片段（卡里直接播）</button><div class="video-slot"></div></div>';
+  var why=hit.kind==="exact"?"例句和片段台词一致":(hit.kind==="song"?"歌词里有这个词「"+esc(hit.word)+"」":(hit.kind==="word"?"片段台词里有这个词「"+esc(hit.word)+"」":"片段台词里有例句里的词「"+esc(hit.word)+"」"));
+  return '<div class="exclip"><div class="exclipt">'+(hit.kind==="song"?esc(v.label):"🎬 例句片段 · "+esc(v.label))+'（'+why+'）</div>'
+  +'<div class="kosub">'+esc(hit.line)+'<small>'+esc(hit.zh)+' · 视频 '+fmtClipT(v.start)+'–'+fmtClipT(v.end)+' 这一段 · 高清播放、弹幕已关，台词对照着看清再跟读</small></div>'
+  +'<button data-video="'+v.bvid+'" data-page="'+(v.page||1)+'" data-start="'+(v.start||0)+'">▶ '+(hit.kind==="song"?"看歌词片段":"看例句片段")+'（卡里直接播）</button><div class="video-slot"></div></div>';
 }
 function detailHTML(c,auto,noVideo){
   var html='<div class="detail"><div class="dt">'+esc(c.title)+'</div>';
@@ -4938,7 +5058,7 @@ function runSelfCheck(){
     var clipCover=0,clipTotal=0;
     CLIPS.forEach(function(x){x.lines.forEach(function(l){clipTotal++;if(stdAudKey(l[1])||textAudioFile(l[1]))clipCover++;});});
     add("所有发音标准女声",stdCover===stdTotal&&clipCover===clipTotal,"卡片读音预录 "+stdCover+"/"+stdTotal+" · 动画韩剧台词预录 "+clipCover+"/"+clipTotal+" · 歌词整句逐词先播预录，缺录音才手机韩语女声，不播僵硬旧预录/未知性别声音");
-    add("视频韩语字幕",pool.length>=1200,"例句视频池 "+pool.length+"句(中韩双语/韩英字幕+综艺韩语字幕) · 高清播放弹幕关 · 视频下大字韩语字幕条");
+    add("视频韩语字幕",pool.length>=1500,"例句视频池 "+pool.length+"句(中韩双语/韩英字幕+综艺韩语字幕+韩剧动画原片短片段，配不上再用歌词片段兜底) · 高清播放弹幕关 · 视频下大字台词条");
     var voiceOk=false,voiceName="无";
     if("speechSynthesis" in window){var v=pickVoice();voiceOk=!!v;voiceName=v?v.name:"这台设备没找到韩语女声，全部发音先播标准女声预录，缺录音宁可不出声也不播机器人/男声";}
     add("标准女声",voiceOk||(stdCover===stdTotal&&clipCover===clipTotal),voiceName);
