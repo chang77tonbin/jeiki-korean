@@ -823,7 +823,7 @@ body{padding-bottom:150px}
 .modcard img{width:44px!important;height:44px!important}
 #bgmbar .bgmtitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.imodule{padding:14px 16px!important;margin:10px 0!important}
+.imodule{padding:14px 16px!important;margin:10px 0!important;min-height:0}
 .imodule .ik{font-size:26px!important}
 #bgmbar{width:max-content}
 #bgmbar .bgmtitle{white-space:nowrap;overflow:visible}
@@ -2465,11 +2465,9 @@ function songsHTML(){
     +'<h2>兴趣练习</h2><p class="note">选一个模块进去，像背单词一样一张卡一张卡学：视频就在卡里播，点每个词听读音，听慢速逐字，再跟读打分。</p>'
     +'<div class="imodules">';
     tabs.forEach(function(tab){
-      var m=interestMeta(tab),flat=interestFlat(tab),at=Math.min(interestIdx[tab],Math.max(0,flat.length-1));
+      var m=interestMeta(tab);
       html+='<button class="imodule" data-interest-tab="'+tab+'">'
-      +'<span class="ik">'+m.ko+'</span><span class="it">'+m.name+'</span>'
-      +'<span class="id">'+m.desc+'</span>'
-      +'<span class="im">'+flat.length+(tab==='songs'?' 句':' 段')+(at>0?' · 学到第 '+(at+1)+(tab==='songs'?' 句':' 段'):'')+' ›</span></button>';
+      +'<span class="ik">'+m.ko+'</span><span class="it">'+m.name+'</span></button>';
     });
     return html+'</div>';
   }
