@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- jeiki build 2026-12-18b: 韩剧30部不同剧每部一段名场面+动画补到30段+例句优先综艺片段清健身歌词视频+单词点词优先标准女声录音校准+答错整页教学下一张可点可滑+自检程序(读音字体遮盖段数bug清单)+遮盖修复; jeiki build 2026-12-18: 韩语模块按Chang版同步(40音·音变一屏连学/答完自动下一个音/每5个和元音节点默写/谐音+延世在上学这一张+养乐多在下+跟读打分/例句敬语半语点整句听)+闪退回主页修(记住上次模块重载回原地/渲染出错留在原页不跳目录)+兴趣练习三入口小字去掉; jeiki build 2026-12-17n: 句子读音补齐(台词/全曲歌词/重点表达/句子语法整句1466句预录aud16-20,点句不再靠手机朗读)+9首歌原唱视频补齐(BV逐个核对标题)+例句片段含句含词优先配韩剧片段+40音保持原页延世大在养乐多上面/点卡跳下一个不滑动/每5个和元音节点默写/删独立一览块+底部选项sticky修遮挡+装饰气泡修大圆圈; jeiki build 2026-12-17m: 整句跟读预加载预解码按下即播(song91预载/整句优先预热/已解码同步播/修空缓存) + 17l: 点击延迟优化(按下即反馈/抬手即触发/缓存索引/延后存档/去毛玻璃重绘/预热限流/歌词行局部更新) + 动画韩剧对不上台词的视频全撤(情景对话不配无关视频,例句片段同撤) + 删一分钟自动停提示与三小框; jeiki build 2026-12-17k: 全曲歌词逐句点开讲单词语法+按钮压缩+Shout Out背景音改bgm-shoutout.js按需加载(线上根目录); drama clips 27->30 (도깨비x2+김비서, BV1VA411Y7dn p24/30/35) + longest-key clip match; link icon = jeiki head (assets/icon-jeiki-*.png served by Pages Function, binary cannot push via GitHub connector); progress key unchanged -->
+<!-- jeiki build 2026-12-18c: 遮挡修复(所有弹层抬到导航/音乐条之上+谐音/手写/例句弹窗按钮行吸底不被底栏盖)+单词视频恢复(答对弹窗补回例句片段,清健身时误关); jeiki build 2026-12-18b: 韩剧30部不同剧每部一段名场面+动画补到30段+例句优先综艺片段清健身歌词视频+单词点词优先标准女声录音校准+答错整页教学下一张可点可滑+自检程序(读音字体遮盖段数bug清单)+遮盖修复; jeiki build 2026-12-18: 韩语模块按Chang版同步(40音·音变一屏连学/答完自动下一个音/每5个和元音节点默写/谐音+延世在上学这一张+养乐多在下+跟读打分/例句敬语半语点整句听)+闪退回主页修(记住上次模块重载回原地/渲染出错留在原页不跳目录)+兴趣练习三入口小字去掉; jeiki build 2026-12-17n: 句子读音补齐(台词/全曲歌词/重点表达/句子语法整句1466句预录aud16-20,点句不再靠手机朗读)+9首歌原唱视频补齐(BV逐个核对标题)+例句片段含句含词优先配韩剧片段+40音保持原页延世大在养乐多上面/点卡跳下一个不滑动/每5个和元音节点默写/删独立一览块+底部选项sticky修遮挡+装饰气泡修大圆圈; jeiki build 2026-12-17m: 整句跟读预加载预解码按下即播(song91预载/整句优先预热/已解码同步播/修空缓存) + 17l: 点击延迟优化(按下即反馈/抬手即触发/缓存索引/延后存档/去毛玻璃重绘/预热限流/歌词行局部更新) + 动画韩剧对不上台词的视频全撤(情景对话不配无关视频,例句片段同撤) + 删一分钟自动停提示与三小框; jeiki build 2026-12-17k: 全曲歌词逐句点开讲单词语法+按钮压缩+Shout Out背景音改bgm-shoutout.js按需加载(线上根目录); drama clips 27->30 (도깨비x2+김비서, BV1VA411Y7dn p24/30/35) + longest-key clip match; link icon = jeiki head (assets/icon-jeiki-*.png served by Pages Function, binary cannot push via GitHub connector); progress key unchanged -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -964,6 +964,18 @@ img{decoding:async}
 
 @media(max-width:640px){#bgmbar{padding:5px 6px 5px 10px;gap:6px}#bgmbar .bgmtitle{display:none}}
 body{padding-bottom:190px} @media (max-width:640px){#bgmbar input[type=range],#bgmbar .bgmvol{display:none}}
+
+/* ===== 遮挡修复(2026-12-18c)：弹层一律盖过底部导航与音乐条，按钮行吸底 =====
+   之前章节/例句/手写弹层 z 只有 30/40/50，音乐条 z60 浮在上面挡按钮；
+   谐音/视频弹层底部只留 env 安全区，手机底栏会盖住上一个/下一个/关掉。 */
+.sheetwrap{z-index:120}
+.popwrap{z-index:125}
+.vidsheet,.mnemosheet{z-index:135}
+.writewrap{z-index:145}
+.mnemosheet .min,.vidsheet .vin{padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.mctrl{position:sticky;bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#fffdf5;padding:10px 0 6px;border-radius:16px}
+.writebtns{position:sticky;bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#fffdf0;padding:10px 0 4px;border-radius:16px}
+.popbtns{bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 </style>
 </head>
 <body>
@@ -3667,6 +3679,7 @@ function popHTML(c,feedback,btns){
   +'<div class="popgrab"></div><div class="feedback" style="margin:0 0 4px">'+esc(feedback)+'</div>'
   +'<p class="note" style="text-align:center;margin:0">点句子听标准女声；例句里的韩语单词也可以单独点。视频想看再点，不自动播电视剧原声。</p>'
   +videoHTML(c,false)
+  +exClipHTML(c,false,false)/* 单词/语法/句子例句片段：综艺优先，健身/歌词已在池里清掉，弹窗里也要有视频 */
   +detailHTML(c,true,true)
   +'<div class="popbtns">'
   +((c.stage==="words"||c.stage==="sounds")?'<button data-write="'+esc(c.prompt)+'" data-write-audio="'+esc(c.audio||"")+'" data-write-say="'+esc(c.audioText)+'">✎ 手写练习</button>':"")
@@ -4383,7 +4396,10 @@ function runSelfCheck(){
     add("片段完整性",badClip===0,"共"+CLIPS.length+"段 缺视频/台词/语法/重点/单词 "+badClip+"段");
     var pool=exClipPool(),fit=pool.filter(function(x){return /健身|暴汗|瘦身|减肥|歌词/.test((x.clip.video.label||"")+(x.clip.title||""));}).length;
     var variety=pool.filter(function(x){return x.rank===0;}).length;
-    add("例句片段清健身",fit===0,"例句池"+pool.length+"句 健身/歌词"+fit+"句 综艺优先"+variety+"句");
+    var wordCards=CARDS.filter(function(c){return c.stage==="words";});
+    var sample=wordCards.slice(0,240),withVid=0,popOk=false;
+    sample.forEach(function(c){var h=exClip(c);if(h){withVid++;if(!popOk&&popHTML(c,"自检","").indexOf("看例句片段")>=0)popOk=true;}});
+    add("例句片段清健身",fit===0&&popOk,"例句池"+pool.length+"句 健身/歌词"+fit+"句 综艺优先"+variety+"句 单词抽样"+sample.length+"张有片段"+withVid+"张 答对弹窗含视频按钮"+(popOk?"是":"否"));
     add("单词发音校准",!!(TOKAUDIO&&TOKAUDIO["이름"]),"이름 标准录音索引 "+(TOKAUDIO&&TOKAUDIO["이름"])+" 点词优先标准女声不播歌词");
     var voiceOk=false,voiceName="无";
     if("speechSynthesis" in window){var v=pickVoice();voiceOk=!!v;voiceName=v?v.name:"未找到女声，预录标准女声优先，TTS兜底可能不是女声";}
@@ -4397,7 +4413,18 @@ function runSelfCheck(){
     add("横向溢出",!overflow,"页面宽"+document.documentElement.scrollWidth+" 屏幕宽"+window.innerWidth);
     var bc=document.querySelector(".bigcard"),tz=document.querySelector(".thumbzone"),overlap=false,od="当前页无刷卡区";
     if(bc&&tz){var a=bc.getBoundingClientRect(),b=tz.getBoundingClientRect();overlap=!(a.bottom<=b.top||b.bottom<=a.top||a.right<=b.left||b.right<=a.left);od=overlap?"选项区盖住卡片":"选项区不盖卡片";}
-    add("遮盖检查",!overlap,od);
+    var zOk=true,zDetail="";
+    try{
+      var tabZ=parseInt(getComputedStyle(document.querySelector(".tabs")).zIndex,10)||0;
+      [".sheetwrap",".popwrap",".mnemosheet",".vidsheet",".writewrap"].forEach(function(sel){
+        var probe=document.createElement("div");probe.className=sel.slice(1);probe.style.display="none";document.body.appendChild(probe);
+        var z=parseInt(getComputedStyle(probe).zIndex,10)||0;probe.remove();
+        if(z<=tabZ||z<=60)zOk=false;
+        zDetail+=sel+" z"+z+" ";
+      });
+      zDetail+="导航 z"+tabZ+" 音乐条 z60";
+    }catch(e){zOk=false;zDetail=String(e&&e.message||e);}
+    add("遮盖检查",!overlap&&zOk,od+"；弹层层级 "+zDetail);
     var bgm=document.getElementById("bgmbar"),tabbar=document.querySelector(".tabs");
     add("音乐条/底部栏",!!tabbar,(bgm?"音乐条存在可隐藏 ":"无音乐条 ")+(tabbar?"底部栏存在":"底部栏缺失")+" 页面底部留白可滚动避开");
     var keyOk=false;try{keyOk=!!localStorage.getItem(KEY);}catch(e){}
